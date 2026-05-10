@@ -1,0 +1,26 @@
+\babel@toc {UKenglish}{}\relax 
+\contentsline {section}{\numberline {1}实验背景与目标}{2}{section.1}%
+\contentsline {section}{\numberline {2}SIMD 并行化设计与实现}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}修改的组件}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}NEON 并行 MD5 原理}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}消息打包与 padding 处理}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}4 路并行压缩函数}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}批量接口调度逻辑}{6}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}初始并行版本的边界}{6}{subsection.2.6}%
+\contentsline {section}{\numberline {3}正确性验证}{6}{section.3}%
+\contentsline {section}{\numberline {4}实验环境与测量方法}{8}{section.4}%
+\contentsline {section}{\numberline {5}初步实现及实验结果}{9}{section.5}%
+\contentsline {section}{\numberline {6}perf 与汇编瓶颈分析}{9}{section.6}%
+\contentsline {subsection}{\numberline {6.1}perf 分析}{9}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}汇编分析}{10}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}由汇编推导出的优化优先级}{12}{subsection.6.3}%
+\contentsline {section}{\numberline {7}优化步骤}{12}{section.7}%
+\contentsline {subsection}{\numberline {7.1}优化一：减少无用结果写回}{12}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}优化二：轻量化 discard 归约}{13}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}优化三：减少打包阶段循环与栈数组}{14}{subsection.7.3}%
+\contentsline {section}{\numberline {8}优化后实验结果}{14}{section.8}%
+\contentsline {section}{\numberline {9}结果讨论}{15}{section.9}%
+\contentsline {subsection}{\numberline {9.1}为什么能够加速}{15}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}为什么没有达到理论 4x}{15}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}编译选项对加速比的影响}{16}{subsection.9.3}%
+\contentsline {section}{\numberline {10}结论}{16}{section.10}%

@@ -1,0 +1,17 @@
+
+ Performance counter stats for './main_neon_O0':
+
+   343,569,609,997      cycles:u                                                    
+   356,480,995,332      instructions:u            #    1.04  insn per cycle         
+       987,749,344      branch-misses:u                                             
+   174,835,486,911      cache-references:u                                          
+       986,194,409      cache-misses:u            #    0.564 % of all cache refs    
+   174,835,486,911      L1-dcache-loads:u                                           
+       986,194,409      L1-dcache-load-misses:u   #    0.56% of all L1-dcache accesses
+
+     133.979225165 seconds time elapsed
+
+     133.125438000 seconds user
+       0.445271000 seconds sys
+
+

@@ -1,0 +1,19 @@
+\begin{thebibliography}{1}
+
+\bibitem{armacle}
+Arm.
+\newblock {\em Arm C Language Extensions}, 2024.
+
+\bibitem{armneon}
+Arm.
+\newblock {\em Arm Neon Intrinsics Reference}, 2024.
+
+\bibitem{armsoa}
+Arm.
+\newblock {\em A More Complex Problem Revisited: Structure of Arrays}, 2024.
+
+\bibitem{gccoptimize}
+Free Software Foundation.
+\newblock {\em GCC Optimize Options}, 2024.
+
+\end{thebibliography}

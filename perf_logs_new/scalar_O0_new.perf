@@ -1,0 +1,17 @@
+
+ Performance counter stats for './main_scalar_O0':
+
+   333,005,688,449      cycles:u                                                    
+   356,977,363,296      instructions:u            #    1.07  insn per cycle         
+       971,998,078      branch-misses:u                                             
+   165,740,097,171      cache-references:u                                          
+       983,379,231      cache-misses:u            #    0.593 % of all cache refs    
+   165,740,097,171      L1-dcache-loads:u                                           
+       983,379,231      L1-dcache-load-misses:u   #    0.59% of all L1-dcache accesses
+
+     129.747151663 seconds time elapsed
+
+     128.559915000 seconds user
+       0.630944000 seconds sys
+
+

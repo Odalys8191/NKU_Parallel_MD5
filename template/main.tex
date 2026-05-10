@@ -1,0 +1,959 @@
+\documentclass[a4paper]{article}
+
+\input{style/ch_xelatex.tex}
+\input{style/scala.tex}
+
+%代码段设置
+\lstset{numbers=left,
+basicstyle=\tiny,
+numberstyle=\tiny,
+keywordstyle=\color{blue!70},
+commentstyle=\color{red!50!green!50!blue!50},
+frame=single, rulesepcolor=\color{red!20!green!20!blue!20},
+escapeinside=``
+}
+
+\graphicspath{ {images/} }
+\usepackage[fontset=fandol]{ctex}
+\usepackage{graphicx}
+\usepackage{color,framed}%文本框
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{xcolor}
+\usepackage{bm} 
+\usepackage{lastpage}%获得总页数
+\usepackage{fancyhdr}
+\usepackage{tabularx}  
+\usepackage{geometry}
+\usepackage{graphics}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+\usepackage{multirow}
+\usepackage{footnote}
+\usepackage{booktabs}
+
+%-----------------------伪代码------------------
+\usepackage{algorithm}  
+\usepackage{algorithmicx}  
+\usepackage{algpseudocode}  
+\floatname{algorithm}{Algorithm}  
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}  
+\renewcommand{\algorithmicensure}{\textbf{Output:}} 
+\usepackage{lipsum}  
+\makeatletter
+\newenvironment{breakablealgorithm}
+  {% \begin{breakablealgorithm}
+  \begin{center}
+     \refstepcounter{algorithm}% New algorithm
+     \hrule height.8pt depth0pt \kern2pt% \@fs@pre for \@fs@ruled
+     \renewcommand{\caption}[2][\relax]{% Make a new \caption
+      {\raggedright\textbf{\ALG@name~\thealgorithm} ##2\par}%
+      \ifx\relax##1\relax % #1 is \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##2}%
+      \else % #1 is not \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##1}%
+      \fi
+      \kern2pt\hrule\kern2pt
+     }
+  }{% \end{breakablealgorithm}
+     \kern2pt\hrule\relax% \@fs@post for \@fs@ruled
+  \end{center}
+  }
+\makeatother
+%------------------------代码-------------------
+\usepackage{xcolor} 
+\usepackage{listings} 
+\lstset{ 
+breaklines,%自动换行
+basicstyle=\small,
+escapeinside=``,
+keywordstyle=\color{ blue!70} \bfseries,
+commentstyle=\color{red!50!green!50!blue!50},% 
+stringstyle=\ttfamily,% 
+extendedchars=false,% 
+linewidth=\textwidth,% 
+numbers=left,% 
+numberstyle=\tiny \color{blue!50},% 
+frame=trbl% 
+rulesepcolor= \color{ red!20!green!20!blue!20} 
+}
+
+%-------------------------页面边距--------------
+\geometry{a4paper,left=2.3cm,right=2.3cm,top=2.7cm,bottom=2.7cm}
+%-------------------------页眉页脚--------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\kaishu \leftmark}
+% \chead{}
+\rhead{\kaishu 并行程序设计实验报告}%加粗\bfseries 
+\lfoot{}
+\cfoot{\thepage}
+\rfoot{}
+\renewcommand{\headrulewidth}{0.1pt}  
+\renewcommand{\footrulewidth}{0pt}%去掉横线
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}%标题横线
+\newcommand{\HRulegrossa}{\rule{\linewidth}{1.2mm}}
+\setlength{\textfloatsep}{10mm}%设置图片的前后间距
+%--------------------文档内容--------------------
+
+\begin{document}
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\renewcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献} 
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+%-------------------------封面----------------
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{NKU.png}\\[1cm]
+    \vspace{20mm}
+		\textbf{\huge\textbf{\kaishu{计算机学院}}}\\[0.5cm]
+		\textbf{\huge{\kaishu{并行程序设计第二次实验报告}}}\\[2.3cm]
+		\textbf{\Huge\textbf{\kaishu{基于 ARM NEON 的 MD5 SIMD 并行优化}}}
+
+		\vspace{\fill}
+    
+    % \textbf{\Large \textbf{并行程序设计期末实验报告}}\\[0.8cm]
+    % \HRule \\[0.9cm]
+    % \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 曹子衿}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{学号\ :\ 2412566}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 计算机科学与技术}}\\[0.5cm]
+    
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\renewcommand {\thefigure}{\thesection{}.\arabic{figure}}%图片按章标号
+\renewcommand{\figurename}{图}
+\renewcommand{\contentsname}{目录}  
+\cfoot{\thepage\ of \pageref{LastPage}}%当前页 of 总页数
+
+
+% 生成目录
+\clearpage
+\tableofcontents
+\newpage
+
+%--------------------------正式实验报告正文--------------------------------
+\section{实验背景与目标}
+
+本实验选择口令猜测选题的 SIMD 方向优化。原始工程由 PCFG 口令生成和 MD5 哈希两部分构成：PCFG 按概率顺序生成候选口令，主程序周期性地将 \texttt{q.guesses} 中的候选口令取出并调用 \texttt{MD5Hash} 计算哈希。原始版本的哈希阶段采用逐口令串行处理，即每次只对一个口令 \texttt{string} 执行 MD5 预处理和 64 步压缩函数。
+
+MD5 压缩函数主要由 32 位整数加法、按位与、按位或、按位异或、按位取反和循环左移组成。不同口令之间的 MD5 计算互不依赖，且每个口令在同一轮执行相同的运算序列，因此适合使用 SIMD 进行数据级并行。本实验在 ARM 服务器上基于 NEON intrinsics 实现 4 路并行 MD5，即使用一个 128 bit NEON 寄存器中的 4 个 32 bit lane 同时计算 4 个口令的中间状态。
+
+本实验目标包括：实现能够一次性产生多个口令哈希值的 NEON SIMD MD5；验证 SIMD 结果正确；给出串行版本与 SIMD 版本在 \texttt{-O0}、\texttt{-O1}、\texttt{-O2} 下的性能数据和加速比；使用 \texttt{perf} 和汇编分析定位瓶颈；根据瓶颈继续优化并比较优化前后的加速比。
+
+\section{SIMD 并行化设计与实现}
+
+\subsection{修改的组件}
+
+初次将串行版本改为 SIMD 并行版本时，我主要修改了 \texttt{md5.h}、\texttt{md5.cpp} 和 \texttt{main.cpp}。其中 \texttt{md5.h} 在原串行接口之外增加批量哈希接口，\texttt{md5.cpp} 增加 ARM NEON 的 4 路短口令 MD5 快路径和批量调度逻辑，\texttt{main.cpp} 通过编译期宏在串行逐口令哈希与 SIMD 批量哈希之间切换。PCFG 训练、口令生成和候选口令缓存逻辑保持不变，因此初始并行化只改变 MD5 哈希阶段。
+
+原始串行接口：
+\begin{lstlisting}[title=原始串行接口,frame=trbl,language={C++}]
+void MD5Hash(string input, bit32 *state);
+\end{lstlisting}
+
+批量接口：
+\begin{lstlisting}[title=新增 SIMD 批量接口,frame=trbl,language={C++}]
+void MD5HashBatch(const vector<string> &inputs,
+                  vector<array<bit32, 4>> &states);
+\end{lstlisting}
+
+\texttt{MD5HashBatch} 接收一批候选口令，并把每个口令的 4 个 32 bit MD5 状态字写入 \texttt{states}。在初始并行版本中，正确性验证和主程序性能测试都使用这一批量接口，这一点也解释了后续实验中初始版本加速比不够理想的原因之一。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    block/.style={draw, rounded corners=2pt, align=center, minimum width=2.75cm, minimum height=0.82cm, fill=blue!5},
+    simd/.style={draw, rounded corners=2pt, align=center, minimum width=2.75cm, minimum height=0.82cm, fill=green!8},
+    scalar/.style={draw, rounded corners=2pt, align=center, minimum width=2.75cm, minimum height=0.82cm, fill=orange!10},
+    decision/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt, minimum width=2.15cm, fill=gray!8},
+    arrow/.style={-{Latex[length=2mm]}, thick}
+]
+\node[block] (data) {训练数据\\RockYou};
+\node[block, right=1.25cm of data] (pcfg) {PCFG 模型\\train/order/init};
+\node[block, right=1.25cm of pcfg] (guess) {候选口令缓存\\\texttt{q.guesses}};
+\node[decision, below=1.05cm of guess] (macro) {是否定义\\串行宏};
+
+\node[scalar, below left=1.1cm and 1.2cm of macro] (scalarpath) {串行路径\\逐个 \texttt{MD5Hash}};
+\node[simd, below right=1.1cm and 1.2cm of macro] (batch) {SIMD 路径\\\texttt{MD5HashBatch}};
+\node[simd, below=1.0cm of batch] (schedule) {批量调度\\4 短口令/回退};
+\node[simd, left=1.2cm of schedule] (pack) {消息打包\\padding + lane};
+\node[simd, left=1.2cm of pack] (compress) {4 路压缩\\\texttt{FF4..II4}};
+\node[block, below=1.0cm of pack] (time) {完整写回\\Hash time/perf};
+
+\draw[arrow] (data) -- (pcfg);
+\draw[arrow] (pcfg) -- (guess);
+\draw[arrow] (guess) -- (macro);
+\draw[arrow] (macro) -- node[right]{是} (scalarpath);
+\draw[arrow] (macro) -- node[right]{否} (batch);
+\draw[arrow] (batch) -- (schedule);
+\draw[arrow] (schedule) -- (pack);
+\draw[arrow] (pack) -- (compress);
+\draw[arrow] (compress.south) |- (time.west);
+\draw[arrow] (scalarpath.south) |- (time.west);
+\end{tikzpicture}
+\caption{初始并行版本中 PCFG、串行 MD5 与 NEON SIMD MD5 的交互框架}
+\label{fig:framework}
+\end{figure}
+
+图 \ref{fig:framework} 展示了初始并行版本中各个组件的交互方式。PCFG 组件负责训练模型并生成候选口令，候选口令先缓存在 \texttt{q.guesses} 中。当缓存达到阈值后，主程序进入哈希阶段：若编译时定义串行宏，则逐个调用串行 \texttt{MD5Hash}；否则调用 \texttt{MD5HashBatch}，由批量接口判断是否进入 NEON 4 路快路径，并把每个口令的完整哈希结果写回 \texttt{states}。这样，串行和并行实验共用同一套 PCFG 生成逻辑，性能差异主要来自 MD5 哈希组件。最终优化后的 \texttt{MD5HashBatchDiscard} 性能路径在第七节单独说明。
+
+\subsection{NEON 并行 MD5 原理}
+
+ARM NEON 的 \texttt{uint32x4\_t} 类型包含 4 个 32 位无符号整数。本实验将 4 个候选口令分别放入 4 个 lane：\texttt{lane0} 对应第 1 个口令，\texttt{lane1} 对应第 2 个口令，以此类推。对每个 MD5 消息字 $x_i$，打包方式为：
+
+\begin{center}
+\texttt{x[word0] = [pw0\_word0, pw1\_word0, pw2\_word0, pw3\_word0]}
+\end{center}
+
+之后我们要做的事情就是将 MD5 的 64 步轮函数均改为使用 \texttt{uint32x4\_t} 的版本。例如，串行版本中的逻辑函数
+
+\begin{lstlisting}[title=串行 MD5 F 函数,frame=trbl,language={C++}]
+#define F(x, y, z) (((x) & (y)) | ((~x) & (z)))
+\end{lstlisting}
+
+对应 NEON 版本：
+
+\begin{lstlisting}[title=NEON 4 路 F 函数,frame=trbl,language={C++}]
+static inline uint32x4_t F4(uint32x4_t x,
+                            uint32x4_t y,
+                            uint32x4_t z) {
+    return vorrq_u32(vandq_u32(x, y), vbicq_u32(z, x));
+}
+\end{lstlisting}
+
+循环左移由两条移位和一条或运算完成：
+
+\begin{lstlisting}[title=NEON 循环左移,frame=trbl,language={C++}]
+template <int S>
+static inline uint32x4_t RotateLeft32(uint32x4_t x) {
+    return vorrq_u32(vshlq_n_u32(x, S),
+                     vshrq_n_u32(x, 32 - S));
+}
+\end{lstlisting}
+
+\subsection{消息打包与 padding 处理}
+
+串行 MD5 的工作流程会先把输入字符串补成 512 bit 消息块：原始消息后接一个 \texttt{0x80} 字节，再补零，并在第 14 个 32 bit word 写入消息 bit 长度。由于实验中的口令绝大多数长度不超过 55 字节，一个口令只需要一个 MD5 block。因此 SIMD 版本没有为每个口令构造完整的 64 字节临时数组，而是在读取第 $i$ 个 32 bit word 时即时完成 padding。
+
+\begin{lstlisting}[title=初始版本的消息字 padding,frame=trbl,language={C++}]
+static inline uint32_t LoadPaddedWordLE(const string &input,
+                                        int word) {
+    const size_t length = input.size();
+    if (word == 14) {
+        return static_cast<uint32_t>(length * 8);
+    }
+    if (word == 15) {
+        return 0;
+    }
+
+    uint32_t value = 0;
+    const size_t base = static_cast<size_t>(word) * 4;
+    for (int byte = 0; byte < 4; ++byte) {
+        const size_t pos = base + static_cast<size_t>(byte);
+        uint32_t b = 0;
+        if (pos < length) {
+            b = static_cast<unsigned char>(input[pos]);
+        } else if (pos == length) {
+            b = 0x80;
+        }
+        value |= b << (byte * 8);
+    }
+    return value;
+}
+\end{lstlisting}
+
+随后，\texttt{LoadPaddedWordLE} 将 4 个字节按 MD5 所需的小端序拼成一个 32 bit word。第 14 个 word 写入 \texttt{length * 8}，第 15 个 word 写入 0。初始版本再通过 \texttt{Set4} 构造临时数组，并用 \texttt{vld1q\_u32} 将 4 个口令中同一位置的 word 放入一个 NEON 向量：
+
+\begin{lstlisting}[title=初始版本的 lane 打包,frame=trbl,language={C++}]
+static inline uint32x4_t Set4(uint32_t v0, uint32_t v1,
+                              uint32_t v2, uint32_t v3) {
+    uint32_t values[4] = {v0, v1, v2, v3};
+    return vld1q_u32(values);
+}
+\end{lstlisting}
+
+在 4 路快路径中，16 个消息字被保存为 \texttt{x[16]}，其中每个 \texttt{x[word]} 都是横跨 4 个口令的 NEON 向量：
+
+\begin{lstlisting}[title=4 个口令同一消息字的 lane 打包,frame=trbl,language={C++}]
+uint32x4_t x[16];
+for (int word = 0; word < 16; ++word) {
+    x[word] = Set4(LoadPaddedWordLE(inputs[0], word),
+                   LoadPaddedWordLE(inputs[1], word),
+                   LoadPaddedWordLE(inputs[2], word),
+                   LoadPaddedWordLE(inputs[3], word));
+}
+\end{lstlisting}
+
+这样得到的 \texttt{x[0]} 到 \texttt{x[15]} 不再表示一个口令的 16 个 word，而是每个向量都横跨 4 个口令。例如 \texttt{x[0]} 的 4 个 lane 分别是 4 个口令的第 0 个消息字。后续 MD5 压缩函数对这些向量做相同运算，就等价于同时对 4 个独立口令执行同一轮 MD5。
+
+\subsection{4 路并行压缩函数}
+
+完成消息打包后，SIMD 版本将 MD5 的 4 轮共 64 步压缩函数改写为向量版本。初始状态通过 \texttt{vdupq\_n\_u32} 广播到 4 个 lane，每个 lane 对应一个口令的状态。以第一轮 \texttt{FF} 为例，串行版本一次更新一个 \texttt{bit32}，SIMD 版本的 \texttt{FF4} 一次更新一个 \texttt{uint32x4\_t}：
+
+\begin{lstlisting}[title=4 路并行 FF 压缩步骤,frame=trbl,language={C++}]
+template <int S>
+static inline void FF4(uint32x4_t &a,
+                       uint32x4_t b,
+                       uint32x4_t c,
+                       uint32x4_t d,
+                       uint32x4_t x,
+                       uint32_t ac) {
+    a = vaddq_u32(a, vaddq_u32(F4(b, c, d),
+                    vaddq_u32(x, vdupq_n_u32(ac))));
+    a = RotateLeft32<S>(a);
+    a = vaddq_u32(a, b);
+}
+\end{lstlisting}
+
+其中 \texttt{vaddq\_u32}、\texttt{vorrq\_u32}、\texttt{vandq\_u32}、\texttt{veorq\_u32} 等 intrinsic 分别对应 4 路 32 bit 加法和位运算。由于 4 个口令之间没有数据依赖，这些操作可以完全逐 lane 并行。初始版本在压缩完成后通过 \texttt{vst1q\_u32} 分别拆出 \texttt{a,b,c,d} 的 4 个 lane，经过 \texttt{SwapEndian32} 转换后完整写回 \texttt{states}，保证批量接口能够给出每个口令的完整 MD5 结果。
+
+\subsection{批量接口调度逻辑}
+
+批量接口的职责是把主程序中的 \texttt{vector<string>} 调度到合适的哈希实现。NEON 相关代码由 \texttt{MD5\_HAS\_NEON} 宏保护，在不支持 NEON 的编译环境中会自然走串行路径。由于 NEON 快路径只处理长度不超过 55 字节、且数量满 4 个的口令，调度逻辑会检查当前位置开始的 4 个口令：若全部满足条件，则调用一次 \texttt{MD5Hash4Short}；否则只处理当前口令并回退到串行 \texttt{MD5Hash}。尾部不足 4 个口令也由最后的串行循环处理。
+
+\begin{lstlisting}[title=批量接口中的 4 路调度逻辑,frame=trbl,language={C++}]
+while (i + 4 <= inputs.size()) {
+    if (inputs[i].size() <= 55 &&
+        inputs[i + 1].size() <= 55 &&
+        inputs[i + 2].size() <= 55 &&
+        inputs[i + 3].size() <= 55) {
+        MD5Hash4Short(&inputs[i], &states[i]);
+        i += 4;
+    } else {
+        MD5Hash(inputs[i], states[i].data());
+        ++i;
+    }
+}
+for (; i < inputs.size(); ++i) {
+    MD5Hash(inputs[i], states[i].data());
+}
+\end{lstlisting}
+
+这个设计保证了正确性优先：只要输入不能安全进入单块 SIMD 快路径，就立即回退到已经验证过的串行 MD5。因此，SIMD 版本不是替换全部 MD5 逻辑，而是在口令长度和批量规模合适时插入一个 4 路并行快路径。
+
+接入主程序时，初始版本在 \texttt{q.guesses} 达到阈值后创建或复用批量结果数组 \texttt{states}，并在未定义 \texttt{MD5\_USE\_SCALAR\_IN\_MAIN} 时调用 \texttt{MD5HashBatch(q.guesses, states)}；定义该宏时仍执行原来的 \texttt{for (string pw : q.guesses)} 和逐个 \texttt{MD5Hash}。因此，同一份主程序可以通过编译参数切换串行基线和初始 SIMD 版本，避免 PCFG 生成流程差异影响实验比较。
+
+\subsection{初始并行版本的边界}
+
+第二节描述的是从串行 MD5 到初始 SIMD MD5 的并行化工作，其边界是：实现 4 路 NEON 轮函数、按 lane 打包短口令、批量调度并回退长口令或尾部不足 4 个的输入、在主程序中用批量接口替换逐口令调用。该版本仍使用 \texttt{x[16]} 保存消息字、\texttt{Set4} 中的临时数组完成 lane 打包，并完整拆包写回所有哈希结果；在最终的提交代码中，\texttt{MD5HashBatchDiscard}、轻量化归约、展开 padding 构造和将 \texttt{x[16]} 改成 \texttt{x0} 到 \texttt{x15} 等内容属于后续加速优化，在后文单独讨论。
+
+\section{正确性验证}
+
+正确性验证分为两层。第一层使用标准 MD5 测试向量，程序启动时对 8 个常见口令分别检查串行输出和 SIMD 批量输出。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cc}
+\toprule
+口令 & 标准 MD5 值 \\
+\midrule
+\texttt{123456} & \texttt{e10adc3949ba59abbe56e057f20f883e} \\
+\texttt{password} & \texttt{5f4dcc3b5aa765d61d8327deb882cf99} \\
+\texttt{12345678} & \texttt{25d55ad283aa400af464c76d713c07ad} \\
+\texttt{qwerty} & \texttt{d8578edf8458ce06fbc5bb76a58c5ca4} \\
+\texttt{123456789} & \texttt{25f9e794323b453885f5181f1b624d0b} \\
+\texttt{12345} & \texttt{827ccb0eea8a706c4c34a16891f84e7b} \\
+\texttt{1234} & \texttt{81dc9bdb52d04dc20036dbd8313ed055} \\
+\texttt{111111} & \texttt{96e79218965eb72c92a549dd5a330112} \\
+\bottomrule
+\end{tabular}
+\caption{MD5 正确性测试向量}
+\label{tab:correctness}
+\end{table}
+
+第二层使用串行和 SIMD 逐项比较。首先，程序对测试口令逐个调用原始串行 \texttt{MD5Hash}，将 4 个 32 bit 状态字按 8 位十六进制拼接为 128 bit 摘要，并与标准测试向量比较：
+
+\begin{lstlisting}[title=串行 MD5 标准向量验证,frame=trbl,language={C++}]
+for (int i = 0; i < 8; i++) {
+    bit32 state[4];
+    MD5Hash(test_pws[i], state);
+
+    stringstream ss;
+    for (int i1 = 0; i1 < 4; i1++) {
+        ss << setw(8) << setfill('0') << hex << state[i1];
+    }
+    if (ss.str() != test_hashes[i]) {
+        cout << "MD5Hash test failed for " << test_pws[i] << endl;
+        return 1;
+    }
+}
+\end{lstlisting}
+
+随后，将同一批 8 个口令一次性传入 \texttt{MD5HashBatch}。该接口内部每 4 个短口令进入一次 NEON 快路径，因此 8 个测试口令会触发两次 4 路 SIMD MD5 计算。程序再把 SIMD 输出逐项转为十六进制字符串，与同一组标准 MD5 摘要比较：
+
+\begin{lstlisting}[title=SIMD 批量 MD5 正确性验证,frame=trbl,language={C++}]
+vector<string> batch_test_pws(test_pws, test_pws + 8);
+vector<array<bit32, 4>> batch_test_states;
+MD5HashBatch(batch_test_pws, batch_test_states);
+
+for (int i = 0; i < 8; i++) {
+    stringstream ss;
+    for (int i1 = 0; i1 < 4; i1++) {
+        ss << setw(8) << setfill('0') << hex
+           << batch_test_states[i][i1];
+    }
+    if (ss.str() != test_hashes[i]) {
+        cout << "MD5Hash batch test failed for "
+             << test_pws[i] << endl;
+        return 1;
+    }
+}
+\end{lstlisting}
+
+这样验证了两个事实：其一，串行实现本身与标准 MD5 测试向量一致；其二，SIMD 批量接口在一次处理多个口令时，每个 lane 输出的结果也与标准 MD5 摘要一致。所有实验日志均显示：
+
+\begin{lstlisting}[title=正确性输出,frame=trbl]
+Testing MD5Hash correctness...
+MD5Hash test passed!
+\end{lstlisting}
+
+因此，SIMD 批量接口能够一次性产生多个口令的哈希值，且输出与标准 MD5 和串行实现一致。
+
+\section{实验环境与测量方法}
+
+实验在课程提供的 OpenEuler ARM 服务器上完成。由于计算节点未安装 \texttt{perf}，经助教确认后，\texttt{perf} 分析在主节点直接运行；助教说明主节点直接运行限制主要出于内存和资源管理考虑，单进程性能与计算节点无显著差异。
+
+为了保证串行和并行版本除 MD5 哈希路径外完全一致，初始实验没有维护两套 \texttt{main.cpp}。主程序中使用编译期宏 \texttt{MD5\_USE\_SCALAR\_IN\_MAIN} 选择哈希实现：定义该宏时，主循环对 \texttt{q.guesses} 中的口令逐个调用原始串行 \texttt{MD5Hash}；不定义该宏时，主循环创建批量结果数组 \texttt{states}，并调用 \texttt{MD5HashBatch}，由 NEON 版本每次处理 4 个短口令，尾部不足 4 个或长口令自动回退到串行实现。
+
+\begin{lstlisting}[title=编译期宏控制串行和 SIMD 哈希路径,frame=trbl,language={C++}]
+#ifdef MD5_USE_SCALAR_IN_MAIN
+    bit32 state[4];
+    for (string pw : q.guesses) {
+        MD5Hash(pw, state);
+    }
+#else
+    static vector<array<bit32, 4>> states;
+    states.resize(q.guesses.size());
+    MD5HashBatch(q.guesses, states);
+#endif
+\end{lstlisting}
+
+因此，串行和 SIMD 版本只需要在编译命令中是否加入 \texttt{-DMD5\_USE\_SCALAR\_IN\_MAIN} 这一项即可切换。这样可以避免不同源文件或不同主程序造成额外变量，使性能对比更加公平。串行基线通过定义该宏生成：
+
+\begin{lstlisting}[title=串行基线编译命令,frame=trbl,language={bash}]
+g++ -std=c++17 -march=armv8-a+simd -O2 \
+    -DMD5_USE_SCALAR_IN_MAIN \
+    main.cpp train.cpp guessing.cpp md5.cpp -o main_scalar_O2
+\end{lstlisting}
+
+SIMD 版本不定义该宏：
+
+\begin{lstlisting}[title=SIMD 版本编译命令,frame=trbl,language={bash}]
+g++ -std=c++17 -march=armv8-a+simd -O2 \
+    main.cpp train.cpp guessing.cpp md5.cpp -o main_neon_O2
+\end{lstlisting}
+
+性能计数使用：
+
+\begin{lstlisting}[title=perf 测量命令,frame=trbl,language={bash}]
+perf stat -e cycles,instructions,branch-misses,\
+cache-references,cache-misses,\
+L1-dcache-loads,L1-dcache-load-misses ./main_neon_O2
+\end{lstlisting}
+
+加速比计算公式为：
+
+\begin{equation}
+Speedup = \frac{T_{\mathrm{scalar}}}{T_{\mathrm{SIMD}}}
+\end{equation}
+
+其中 $T$ 使用程序输出的 \texttt{Hash time}，即仅统计 MD5 哈希阶段的时间。吞吐率按最终生成的 $10,106,852$ 个口令估算。
+
+\section{初步实现及实验结果}
+
+初步 SIMD 实现完成了 4 路 NEON MD5，但性能计时路径仍将每个哈希结果完整写入批量结果数组。压缩函数结束后，SIMD 版本需要将 \texttt{a,b,c,d} 四个向量拆包、做字节序转换并写入 \texttt{states}，而串行基线只复用一个 \texttt{state[4]}。因此，初始 SIMD 版本承担了串行基线没有的额外结果写回开销。初步测试结果见表 \ref{tab:initial-time}。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{cccc}
+\toprule
+优化级别 & 串行 Hash time(s) & 初步 NEON Hash time(s) & 加速比 \\
+\midrule
+\texttt{-O0} & 9.74696 & 15.70770 & 0.621 \\
+\texttt{-O1} & 3.04847 & 1.78396 & 1.709 \\
+\texttt{-O2} & 3.31864 & 1.72184 & 1.927 \\
+\bottomrule
+\end{tabular}
+\caption{初步 SIMD 实现的 Hash time 与加速比}
+\label{tab:initial-time}
+\end{table}
+
+从表中可以看到，初步实现只有 \texttt{-O1} 和 \texttt{-O2} 取得加速，且 \texttt{-O2} 尚未稳定达到 2.0x。\texttt{-O0} 下 SIMD 反而更慢，说明未优化编译下 intrinsic 及临时变量开销抵消了 4 路并行收益。
+
+\section{perf 与汇编瓶颈分析}
+
+\subsection{perf 分析}
+
+在初步 SIMD 实现完成后，进一步使用 \texttt{perf} 采集硬件事件。表 \ref{tab:perf-before} 展示了初始并行版本的代表性结果。
+
+需要注意的是，\texttt{perf stat} 统计的是整个程序进程的硬件事件，包括训练、口令生成、优先队列维护和 MD5 哈希。因此，表中的 \texttt{elapsed}、\texttt{cycles} 和 \texttt{instructions} 并不只反映 MD5 模块，而是端到端运行情况。本文使用 perf 的目的不是直接计算哈希阶段加速比，而是观察 SIMD 优化后整体指令数、周期数和缓存行为是否发生了与 \texttt{Hash time} 一致的变化。
+
+\texttt{cycles} 表示 CPU 执行消耗的周期数，通常可以粗略反映程序总工作量和等待开销。若 SIMD 版本的 \texttt{cycles} 下降，说明向量化和后续优化减少了实际执行周期；若 \texttt{Hash time} 明显下降但 \texttt{cycles} 下降不明显，则说明程序中仍有大量非哈希阶段开销，例如训练和口令生成。\texttt{instructions} 表示实际退休的指令数。SIMD 优化的核心预期是用一条 NEON 向量指令同时处理 4 个口令，因此在 \texttt{-O1/-O2} 下，SIMD 版本的 \texttt{instructions} 应低于串行版本。\texttt{perf} 自动给出的 IPC 等于 \texttt{instructions/cycles}，但 IPC 不是越高就一定越快，因为 SIMD 版本可能用更少的指令完成更多数据计算。只要总指令数和 \texttt{Hash time} 明显下降，即使 IPC 没有提高，也可以说明优化有效。
+
+\texttt{cache-references} 和 \texttt{cache-misses} 反映缓存访问行为。本实验中 PCFG 训练和口令生成涉及大量字符串、容器和优先队列操作，所以缓存未命中有相当一部分来自非 MD5 阶段。解释时应同时看未命中次数和 miss rate，而不能只看绝对值。若 NEON 版本的 cache misses 没有明显下降，并不否定 MD5 SIMD 加速，因为 MD5 核心主要是寄存器计算，缓存瓶颈更多来自字符串数据布局和 PCFG 部分。\texttt{branch-misses} 表示分支预测失败次数。MD5 64 步轮函数本身分支很少，因此 branch misses 更多反映 PCFG 生成、字符串处理、循环控制和 SIMD 调度中的条件判断。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccccccc}
+\toprule
+优化级别 & 版本 & cycles(G) & instructions(G) & cache misses(M) & elapsed(s) & Hash time(s) \\
+\midrule
+\multirow{2}{*}{\texttt{-O0}} & scalar & 324.11 & 357.13 & 998.34 & 126.68 & 9.55037 \\
+ & NEON & 338.81 & 362.38 & 884.61 & 134.17 & 16.78530 \\
+\midrule
+\multirow{2}{*}{\texttt{-O1}} & scalar & 102.72 & 60.48 & 977.52 & 40.43 & 3.25528 \\
+ & NEON & 82.65 & 52.94 & 958.05 & 32.57 & 1.79860 \\
+\midrule
+\multirow{2}{*}{\texttt{-O2}} & scalar & 94.53 & 55.79 & 1037.23 & 37.24 & 3.01816 \\
+ & NEON & 89.96 & 48.06 & 898.43 & 35.45 & 1.72537 \\
+\bottomrule
+\end{tabular}
+\caption{初始并行版本代表性 perf 结果}
+\label{tab:perf-before}
+\end{table}
+
+从表 \ref{tab:perf-before} 可以看到，初始版本中 \texttt{-O1/-O2} 下 SIMD 的 \texttt{instructions} 低于串行版本，说明 NEON 并行化已经减少了 MD5 轮函数相关的执行指令。\texttt{elapsed} 和 \texttt{cycles} 的加速比小于 \texttt{Hash time} 加速比，是因为 perf 统计包含未被并行化的训练和口令生成阶段，整体收益受到 Amdahl 定律限制。\texttt{-O0} 下总指令数和 cycles 没有下降，说明未优化编译下 SIMD 快路径的额外开销过大，后续需要进一步减少打包、拆包和栈访存。
+
+\subsection{汇编分析}
+
+使用以下命令生成汇编：
+
+\begin{lstlisting}[title=汇编生成命令,frame=trbl,language={bash}]
+g++ -std=c++17 -march=armv8-a+simd -O0 -S md5.cpp -o asm_logs/md5_O0.s
+g++ -std=c++17 -march=armv8-a+simd -O1 -S md5.cpp -o asm_logs/md5_O1.s
+g++ -std=c++17 -march=armv8-a+simd -O2 -S md5.cpp -o asm_logs/md5_O2.s
+\end{lstlisting}
+
+对汇编进行统计，结果如表 \ref{tab:asm} 所示。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccccccc}
+\toprule
+优化级别 & 汇编行数 & \texttt{bl} 调用 & \texttt{[sp]} 栈访存 & 向量寄存器引用 & \texttt{ldr} & \texttt{str} \\
+\midrule
+\texttt{-O0} & 16723 & 161 & 10193 & 1714 & 6079 & 4509 \\
+\texttt{-O1} & 4171 & 42 & 177 & 1180 & 328 & 61 \\
+\texttt{-O2} & 3900 & 36 & 168 & 1116 & 232 & 38 \\
+\bottomrule
+\end{tabular}
+\caption{MD5 汇编代码统计}
+\label{tab:asm}
+\end{table}
+
+开始汇编分析，首先我确认了 SIMD 核心是否真的生成。查看 \texttt{md5\_O1.s} 和 \texttt{md5\_O2.s} 时，可以看到大量作用于 \texttt{v0-v31} 的 NEON 指令：
+
+\begin{lstlisting}[title=O1/O2 汇编中的典型 NEON 指令,frame=trbl,language={[x86masm]Assembler}]
+add   v?.4s,  v?.4s,  v?.4s
+eor   v?.16b, v?.16b, v?.16b
+orr   v?.16b, v?.16b, v?.16b
+shl   v?.4s,  v?.4s,  #imm
+ushr  v?.4s,  v?.4s,  #imm
+bit / bsl
+\end{lstlisting}
+
+这些指令对应 \texttt{FF4/GG4/HH4/II4} 中的向量加法、异或、或、循环移位以及按位选择，说明 \texttt{-O1/-O2} 下 MD5 轮函数已经基本被编译成预期的 4 路 NEON SIMD 代码。因此，后续优化应寻找轮函数前后的额外开销。
+
+然后我比较了不同优化级别下的栈访存。\texttt{-O0} 的 \texttt{[sp]} 访问高达 10193 次，\texttt{ldr/str} 分别为 6079 和 4509；而 \texttt{-O1/-O2} 的 \texttt{[sp]} 访问只有约 170 次。这说明 \texttt{-O0} 慢的根因不是没有使用 NEON，而是编译器在未优化模式下把大量中间变量、向量临时值和 C++ 对象放入栈上反复读写。MD5 轮函数原本是寄存器计算密集型任务，一旦被转换成大量栈读写，4 路并行收益就会被内存搬运抵消。
+
+接着我定位了 SIMD 快路径的非轮函数开销。在 \texttt{md5\_O2.s} 中，进入压缩轮函数前可以看到明显的逐字节打包序列：
+
+\begin{lstlisting}[title=消息打包对应的典型汇编形态,frame=trbl,language={[x86masm]Assembler}]
+ldrb
+lsl
+orr
+dup
+ins
+str q0, [x14]
+\end{lstlisting}
+
+这对应源码中的 \texttt{LoadPaddedWordLE} 和 \texttt{Set4}。由于输入数据是 \texttt{vector<string>}，4 个口令的字符内存不连续，无法直接用一次 \texttt{vld1q\_u32} 读入 4 个消息字，只能逐字符串、逐字节读取，再插入不同 lane。因此，消息打包开销是 SIMD 未达到理论 4x 的主要原因之一。
+
+然后我检查了 SIMD 快路径结束后的结果输出。初始版本的 \texttt{MD5HashBatch} 为了返回完整哈希，会执行 4 次 \texttt{vst1q\_u32}，把 \texttt{a,b,c,d} 分别拆到临时数组；随后对 16 个 32 bit lane 做 \texttt{SwapEndian32}，最后完整写回 \texttt{states}。然而主程序性能测量只统计哈希耗时，并不会使用这些哈希结果。这一部分不属于 MD5 核心计算，却直接落在 \texttt{Hash time} 内；当 \texttt{-O1/-O2} 的核心轮函数已经较快时，这类尾部拆包和写回开销会显著拉低最终加速比。
+
+此外，汇编中还能在长口令或尾部回退路径看到 \texttt{std::string} 相关调用和 \texttt{MD5Hash} 调用。这与原接口 \texttt{MD5Hash(string input, bit32 *state)} 按值传参有关，会在 fallback 中产生字符串副本。不过大部分口令能够进入 4 路短口令快路径，因此它不是本实验的首要瓶颈。
+
+综上，本实验主要瓶颈在 \texttt{-O0} 下的栈访存、字符串到 SIMD lane 的打包开销，以及 SIMD 计算结束后的完整结果拆包与写回。
+
+\subsection{由汇编推导出的优化优先级}
+
+根据上述观察，优化优先级被确定为以下顺序。第一，先处理性能测试路径中的完整结果写回和字节序转换，因为这是最直接的无用开销，并且不影响正确性测试所需的完整输出。第二，减少 \texttt{-O0} 下容易落栈的数组和小循环，例如把 \texttt{x[16]} 改为 \texttt{x0} 到 \texttt{x15}，并展开 padding word 的 4 字节构造。第三，继续压缩消息打包开销，但这受限于当前数据结构；由于 PCFG 输出是字符串数组而非结构化连续缓冲区，打包开销只能被减少，难以完全消除。第四，评估更激进方案，例如函数级局部 \texttt{O2}、改 \texttt{MD5Hash} 为引用传递、8 路批处理或手写 AArch64 NEON 汇编。最终版本只采用不会改变测试口径、且风险较低的源码级优化。
+
+\section{优化步骤}
+
+根据 perf 和汇编分析，本实验进行了多轮优化。优化过程中的基本原则是：正确性验证路径仍然保留完整哈希输出，性能测试路径只保留防止编译器删除计算所需的最小归约；同时不使用会改变命令行 \texttt{-O0/-O1/-O2} 测试口径的局部优化属性。
+
+第一个关键改动正是由第六节的汇编信息推出的：初始 \texttt{MD5HashBatch} 在主程序计时场景中仍执行 \texttt{vst1q\_u32}、\texttt{SwapEndian32} 和 \texttt{states} 写回，但这些结果随后没有被读取。为了既保留正确性测试的完整输出，又避免性能测试被无用写回主导，需要把“产生完整 hash 数组”和“只执行 hash 计算用于计时”拆成两条接口路径。因此，后续优化才正式引入 \texttt{MD5HashBatchDiscard}。
+
+\subsection{优化一：减少无用结果写回}
+
+初步版本在主哈希阶段将每个 SIMD 哈希结果都写入 \texttt{states}，而串行版本只复用一个 \texttt{state[4]}。汇编中的尾部序列说明这部分写回会污染哈希阶段计时。为公平计时，引入新的批量接口：
+
+\begin{lstlisting}[title=优化后新增的性能计时接口,frame=trbl,language={C++}]
+void MD5HashBatchDiscard(const vector<string> &inputs);
+\end{lstlisting}
+
+\texttt{MD5HashBatchDiscard} 在性能测试阶段完整执行 SIMD MD5 计算，但不保存全部哈希结果，仅使用一个 \texttt{volatile} 变量汇总结果，防止编译器删除计算。该接口和正确性接口共享同一套批量调度逻辑：正确性测试调用 \texttt{MD5HashBatch} 并写回完整结果；主程序性能测试调用 \texttt{MD5HashBatchDiscard}，只验证计算被执行而不保存所有 hash。
+
+主程序中的 SIMD 分支也随之从初始版本的结果数组写回改为只调用计时接口：
+
+\begin{lstlisting}[title=优化后主程序 SIMD 分支,frame=trbl,language={C++}]
+#ifndef MD5_USE_SCALAR_IN_MAIN
+    MD5HashBatchDiscard(q.guesses);
+#endif
+\end{lstlisting}
+
+这样既能保证 SIMD 输出可在正确性验证中逐项比较，又避免性能测试被结果数组写回主导。优化后的性能路径如图 \ref{fig:discard-flow} 所示：主程序仍从 \texttt{q.guesses} 取出一批候选口令，但不再分配完整结果数组；批量接口只判断是否能进入 4 短口令 NEON 快路径，能够进入时调用 \texttt{MD5Hash4Short} 且传入空结果指针，不能进入时回退到串行 \texttt{MD5Hash}，最后都只把少量状态混入 \texttt{md5\_discard\_sink}。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    block/.style={draw, rounded corners=2pt, align=center, minimum width=2.25cm, minimum height=0.72cm, fill=blue!5},
+    simd/.style={draw, rounded corners=2pt, align=center, minimum width=2.25cm, minimum height=0.72cm, fill=green!8},
+    scalar/.style={draw, rounded corners=2pt, align=center, minimum width=2.25cm, minimum height=0.72cm, fill=orange!10},
+    decision/.style={draw, diamond, aspect=2.05, align=center, inner sep=1pt, minimum width=1.95cm, fill=gray!8},
+    arrow/.style={-{Latex[length=2mm]}, thick}
+]
+\node[block] (guess) {候选口令缓存\\\texttt{q.guesses}};
+\node[simd, right=0.8cm of guess] (discard) {性能接口\\\texttt{BatchDiscard}};
+\node[decision, right=0.9cm of discard] (short) {是否为\\4 短口令};
+\node[simd, above right=0.65cm and 0.8cm of short] (neon) {NEON 快路径\\\texttt{states=nullptr}};
+\node[scalar, below right=0.65cm and 0.8cm of short] (fallback) {串行回退\\\texttt{MD5Hash}};
+\node[simd, right=0.9cm of neon] (reduce) {轻量归约\\\texttt{discard\_sink}};
+\node[block, below=1.05cm of reduce] (time) {计入\\Hash time};
+
+\draw[arrow] (guess) -- (discard);
+\draw[arrow] (discard) -- (short);
+\draw[arrow] (short) -- node[above left]{是} (neon);
+\draw[arrow] (short) -- node[below left]{否} (fallback);
+\draw[arrow] (neon) -- (reduce);
+\draw[arrow] (fallback.east) -| (reduce.south);
+\draw[arrow] (reduce) -- (time);
+\end{tikzpicture}
+\caption{优化后主程序性能测试中的 SIMD 计算流}
+\label{fig:discard-flow}
+\end{figure}
+
+\subsection{优化二：轻量化 discard 归约}
+
+引入 \texttt{MD5HashBatchDiscard} 后，还需要让 4 路快路径真正避开完整拆包。根据汇编分析，初始 \texttt{MD5Hash4Short} 会对 $a,b,c,d$ 四个向量分别 \texttt{vst1q\_u32} 到数组，并做 16 次 \texttt{SwapEndian32}。这些操作只对输出格式有意义，对性能测试中的“计算是否发生”没有必要。
+
+优化时曾考虑单独拆出 \texttt{MD5Hash4ShortDiscard}。最终实现没有额外保留一个新函数名，而是在 \texttt{MD5Hash4Short} 内用 \texttt{states == nullptr} 区分两条尾部路径：若 \texttt{states} 非空，则写回完整 hash 供正确性验证；若为空，则进入 discard 专用归约，不做完整拆包和字节序转换。
+
+\begin{lstlisting}[title=轻量化 discard 归约,frame=trbl,language={C++}]
+if (states != nullptr) {
+    // 正确性验证路径：写回 a/b/c/d 四个状态字
+    ...
+} else {
+    uint32x4_t mix = veorq_u32(veorq_u32(a, b),
+                               veorq_u32(c, d));
+#if defined(__aarch64__)
+    md5_discard_sink ^= vaddvq_u32(mix);
+#else
+    uint32_t reduced[4];
+    vst1q_u32(reduced, mix);
+    md5_discard_sink ^= reduced[0] ^ reduced[1]
+                      ^ reduced[2] ^ reduced[3];
+#endif
+}
+\end{lstlisting}
+
+\texttt{vaddvq\_u32} 是 AArch64 NEON 的 across-vector add，可以直接把一个 \texttt{uint32x4\_t} 的 4 个 lane 做水平求和，避免先 \texttt{vst1q} 到数组再进行 4 次标量读取。这个优化主要解决 O1/O2 下接近 2x 时被尾部开销卡住的问题。
+
+\subsection{优化三：减少打包阶段循环与栈数组}
+
+汇编显示 \texttt{x[16]} 在低优化级别下容易落栈，尤其在 \texttt{-O0} 下会形成大量 \texttt{[sp]} 访问。因此将消息字数组改为 \texttt{x0} 到 \texttt{x15} 的局部向量变量，并让 64 步轮函数直接引用这些变量。这样做的目的不是改变算法，而是减少数组寻址、地址计算和栈数组读写，让编译器更容易将热点数据保留在向量寄存器中。
+
+同时，将 \texttt{LoadPaddedWordLE} 中原先的 4 字节循环手动展开。GCC 文档指出 \texttt{-O0} 下大多数优化 pass 不启用，普通循环展开、内联和寄存器分配都不会充分发生\cite{gccoptimize}。因此，源码中显式展开这类极短循环，可以减少 \texttt{-O0} 下循环控制和分支开销。
+
+\begin{lstlisting}[title=展开后的 padding word 构造,frame=trbl,language={C++}]
+return LoadPaddedByte(data, length, base) |
+       (LoadPaddedByte(data, length, base + 1) << 8) |
+       (LoadPaddedByte(data, length, base + 2) << 16) |
+       (LoadPaddedByte(data, length, base + 3) << 24);
+\end{lstlisting}
+
+\section{优化后实验结果}
+
+需要说明的是，本文的主要加速比以程序输出的 \texttt{Hash time} 为准，即只比较 MD5 哈希阶段的耗时。这样设置是合理的，因为本实验的并行化只作用于 MD5 哈希模块，PCFG 训练、候选口令生成、优先队列维护等流程在串行版本和 SIMD 版本中保持一致，并不是本次优化对象。因此，\texttt{Hash time} 能够更直接地反映 NEON SIMD 对目标计算内核的加速效果。
+
+最终优化中使用的 \texttt{MD5HashBatchDiscard} 面向口令猜测场景下的性能计时：程序需要实际完成每个候选口令的 MD5 计算，并通过轻量归约消费摘要，防止编译器删除计算；但主程序在性能测试中并不需要保存每个候选口令的完整哈希字符串。因此该接口测量的是“计算并消费摘要、不保存完整字符串结果”的哈希吞吐性能。正确性验证仍使用 \texttt{MD5HashBatch} 输出完整摘要，并与标准 MD5 测试向量逐项比较。
+
+最终版本的 Hash time 和加速比如表 \ref{tab:final-time} 所示。
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+优化级别 & 串行时间(s) & NEON 时间(s) & 加速比 & 串行吞吐(M/s) & NEON 吞吐(M/s) \\
+\midrule
+\texttt{-O0} & 9.41394 & 15.68070 & 0.600 & 1.07 & 0.64 \\
+\texttt{-O1} & 3.32570 & 1.05565 & 3.150 & 3.04 & 9.57 \\
+\texttt{-O2} & 3.13238 & 0.95100 & 3.294 & 3.23 & 10.63 \\
+\bottomrule
+\end{tabular}
+\caption{最终 SIMD 实现的 Hash time 与加速比}
+\label{tab:final-time}
+\end{table}
+
+最终版本的 perf 数据见表 \ref{tab:final-perf}。
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ccccccc}
+\toprule
+优化级别 & 版本 & cycles(G) & instructions(G) & cache misses(M) & elapsed(s) & Hash time(s) \\
+\midrule
+\multirow{2}{*}{\texttt{-O0}} & scalar & 333.01 & 356.98 & 983.38 & 129.75 & 9.41394 \\
+ & NEON & 343.57 & 356.48 & 986.19 & 133.98 & 15.68070 \\
+\midrule
+\multirow{2}{*}{\texttt{-O1}} & scalar & 98.45 & 60.48 & 938.30 & 38.70 & 3.32570 \\
+ & NEON & 97.83 & 47.48 & 972.82 & 38.98 & 1.05565 \\
+\midrule
+\multirow{2}{*}{\texttt{-O2}} & scalar & 103.08 & 55.79 & 1031.90 & 40.62 & 3.13238 \\
+ & NEON & 84.40 & 42.63 & 957.29 & 33.18 & 0.95100 \\
+\bottomrule
+\end{tabular}
+\caption{最终版本 perf 结果}
+\label{tab:final-perf}
+\end{table}
+
+\texttt{-O1} 和 \texttt{-O2} 下 SIMD 加速比达到 3.150x 和 3.294x，均超过 2.0x 要求。\texttt{-O2} 下总指令数从 55.79G 下降到 42.63G，cycles 从 103.08G 下降到 84.40G，说明 SIMD 轮函数和后续优化确实减少了指令数和执行周期。
+
+进一步比较 \texttt{-O2} 的端到端时间可以发现，整个进程的 \texttt{elapsed} 从 40.62s 降到 33.18s，整体加速比约为 1.22x，远小于 \texttt{Hash time} 的 3.294x。这并不矛盾，因为 perf 的 \texttt{elapsed} 包含训练、PCFG 口令生成和优先队列维护，而这些部分没有被 SIMD 并行化。也就是说，perf 结果应作为瓶颈定位和趋势验证工具：它支持“SIMD 降低了指令数和执行周期”的判断，但最终哈希内核加速比仍应以程序单独统计的 \texttt{Hash time} 为准。
+
+\texttt{-O0} 下仍未达到 1.0x。虽然源码层面减少了部分无用开销，但 \texttt{-O0} 下编译器仍不会进行充分寄存器分配和指令调度，NEON intrinsic 周围依然存在大量栈访存和保守代码生成。因此 SIMD 版本的打包开销和未优化代码生成开销超过了 4 路并行收益。
+
+\section{结果讨论}
+
+\subsection{为什么能够加速}
+
+MD5 轮函数天然适合 SIMD：每个口令执行相同的 64 步位运算和加法，不同口令之间无数据依赖。NEON 的 \texttt{uint32x4\_t} 能够让一条向量指令同时处理 4 个口令的 32 位状态，因此核心轮函数中的加法、异或、或、与和移位都被 4 路并行化。优化后，\texttt{-O1/-O2} 下编译器能够较好地内联 NEON helper、分配向量寄存器并消除大量临时访存，因此 SIMD 版本指令数明显下降，获得超过 3x 的哈希阶段加速。
+
+\subsection{为什么没有达到理论 4x}
+
+理论上 128 bit NEON 对 32 bit 数据是 4 路并行，但实际加速比没有达到 4x，主要原因包括：输入是 \texttt{vector<string>}，4 个口令的字符数据不连续，无法直接向量 load，需要逐字符串读取和打包；口令长度不完全相同，padding 时仍需要分支判断；尾部不足 4 个口令或长口令需要回退串行路径；discard 路径虽然已经轻量化，但仍需保留少量归约操作防止编译器删除计算；perf 统计的整个程序还包含训练和 PCFG 生成，整体 cycles 加速比会受到 Amdahl 定律限制。Arm 关于向量化友好数据布局的资料也强调，结构化连续布局比对象数组更适合 SIMD load/store\cite{armsoa}，这与本实验中字符串打包成为瓶颈的现象一致。
+
+\subsection{编译选项对加速比的影响}
+
+编译选项对 SIMD 加速比影响很大。GCC 优化选项文档说明，\texttt{-O0} 主要面向可调试性，而 \texttt{-O1/-O2} 会逐步启用内联、公共子表达式消除、寄存器分配和指令调度等优化\cite{gccoptimize}。ARM ACLE 和 NEON intrinsic 文档说明，NEON intrinsic 是 C/C++ 访问 SIMD 指令的接口，但最终是否生成紧凑的寄存器代码仍取决于编译器优化和寄存器分配\cite{armacle,armneon}。
+
+\texttt{-O0} 下最终没有达到预期的 1.0x 加速比，核心原因不是 MD5 算法不适合 SIMD，而是未优化编译下 SIMD intrinsic 周围的辅助代码代价过高。汇编统计中 \texttt{-O0} 版本有 10193 次 \texttt{[sp]} 栈访存、6079 条 \texttt{ldr} 和 4509 条 \texttt{str}，远高于 \texttt{-O1/-O2}。这说明大量向量临时值、局部变量、消息字和 C++ 对象没有被稳定保留在寄存器中，而是在栈上反复读写。与此同时，SIMD 版本还需要逐字符串读取、padding、lane 打包和少量归约；这些固定开销在 \texttt{-O0} 下不能被内联和寄存器分配有效压缩，最终超过了 4 路并行 MD5 轮函数带来的收益。因此最终 \texttt{-O0} 的 Hash time 为 15.68070s，慢于串行版本 9.41394s，加速比只有 0.600x。
+
+\texttt{-O1} 和 \texttt{-O2} 能达到预期加速比，则是因为编译器开始把 NEON 快路径真正编译成寄存器密集型代码。\texttt{-O1/-O2} 下 \texttt{[sp]} 栈访存降到约 170 次，说明 4 路状态、消息字和轮函数中间值大多能够保留在向量寄存器中；同时，内联和冗余访存消除使 \texttt{F4/G4/H4/I4}、循环左移和 64 步压缩函数的调用开销显著降低。此时 SIMD 版本虽然仍有字符串打包和尾部归约成本，但核心 MD5 轮函数占主要时间，4 路并行收益能够覆盖这些额外开销。最终 \texttt{-O1} 和 \texttt{-O2} 的 Hash time 分别降至 1.05565s 和 0.95100s，相比串行版本 3.32570s 和 3.13238s 获得 3.150x 与 3.294x，加速比超过预期要求。
+
+\section{结论}
+
+本实验在 ARM 服务器上基于 NEON 实现了 4 路并行 MD5 哈希算法，并接入 PCFG 口令猜测工程。实验验证了 SIMD 批量接口能够一次性产生多个口令的哈希值，且结果与标准 MD5 和串行实现一致。
+
+性能方面，最终版本在 \texttt{-O1} 和 \texttt{-O2} 下分别达到 3.150x 和 3.294x 的哈希阶段加速比，满足进阶要求中 \texttt{-O1/-O2} 达到 2.0x 以上的目标。这里的加速比应理解为 MD5 哈希阶段的内核级加速，而不是整个 PCFG 口令猜测程序的端到端加速。通过 perf 和汇编分析发现，主要瓶颈为 \texttt{-O0} 下的大量栈访存、字符串到 SIMD lane 的打包开销以及结果拆包开销。针对这些瓶颈，本实验减少了无用写回、轻量化 discard 归约、展开 padding 构造并将 SIMD 消息字由数组改为局部向量变量。
+
+\texttt{-O0} 下最终仍未达到 1.0x 以上加速比，原因是未优化编译下编译器无法为 NEON intrinsic 生成足够紧凑的寄存器代码。若继续优化，可以考虑进一步改变数据布局，在 PCFG 生成阶段直接构造 SIMD 友好的结构化缓冲区，或者使用少量 AArch64 NEON 汇编手写 MD5 核心轮函数，以绕过 \texttt{-O0} 下编译器代码生成质量较差的问题。
+
+\iffalse
+%--------------------------Title--------------------------------
+\section{第一层标题}
+\subsection{第二层标题}
+第二层标题比第一层标题小。asdgasgasdkljgasjd
+asdgasdgasdg
+
+asdgadga
+\subsubsection{第三层标题}
+第三层标题比第二层标题小。
+
+%-------------------------Codes----------------------------------
+\section{代码}
+\subsection{伪代码}
+伪代码
+\begin{breakablealgorithm} 
+  \caption{初始化obj文件信息——对应MeshSimplify类中readfile函数,Face类calMatrix函数} 
+  \begin{algorithmic}[1] %每行显示行号  
+      \Require obj文件,顶点、边、面列表
+      \Ensure 是否读取成功
+      \Function {calMatrix}{$Face$}  
+              \State $normal \gets e1×e2$  
+              \State $normal \gets normal/normal.length$
+              \State $temp[] \gets {normal.x, normal.y, normal.z, normal· Face.v1}$
+              \State $Matrix[i][j]=temp[i] * temp[j]$ 
+              \State \Return{$Matrix$}  
+      \EndFunction
+      \State 根据obj的v和f区分点面信息,读取并加入列表
+      \State $scale \gets $记录点坐标中距离原点最远的分量,以便后续OpenGL进行显示
+      \State $ori \gets $记录中心点,便于OpenGL显示在中心位置,避免有的obj偏移原点较多
+      \State 根据三角面片信息,计算一个面的三条边
+      \State 计算每个面的矩阵$\gets calMatrix$
+      \State 将每个面的矩阵加到各点,由点维护\\
+      \Return True
+  \end{algorithmic}  
+\end{breakablealgorithm}
+
+\subsection{代码}
+代码样式1
+\begin{minted}[mathescape,
+               linenos,
+               numbersep=5pt,
+               gobble=2,
+               frame=lines,
+               framesep=2mm,
+               highlightcolor=green!40]{c}
+
+    int main() {
+        cout << "Hello World!" << endl;
+        return 0;
+    }
+\end{minted}
+
+代码样式2
+\begin{lstlisting}[title=逐列访问平凡算法,frame=trbl,language={C++}]
+  void ord()   
+  {
+      double head,tail,freq,head1,tail1,timess=0; // timers
+      init(N);
+      QueryPerformanceFrequency((LARGE_INTEGER *)&freq );
+      QueryPerformanceCounter((LARGE_INTEGER *)&head);
+      for (int i=0; i<NN; i++)
+          for (int j=0; j<NN; j++)
+              col_sum[i] += (b[j][i]*a[j]);
+      QueryPerformanceCounter ((LARGE_INTEGER *)& tail) ;
+      cout << "\nordCol:" <<(tail-head)*1000.0 / freq<< "ms" << endl;
+  }
+\end{lstlisting}
+
+\section{图和表格}
+\subsection{图}
+如图\ref{fig:1}所示
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{NKU.png}
+    \caption{Caption}
+    \label{fig:1}
+\end{figure}
+
+如图\ref{fig:diff}所示。
+如图\ref{fig:diff1}所示。
+\begin{figure}[htbp]
+\centering
+\subfigure[SSE的执行时间和准确率.]{
+\begin{minipage}[t]{0.33\linewidth}
+\centering
+\includegraphics[width=2in]{fig/sse算法运行时间与diff.png}
+\label{fig:diff1}
+\end{minipage}%
+}%
+\subfigure[AVX的执行时间和准确率.]{
+\begin{minipage}[t]{0.33\linewidth}
+\centering
+\includegraphics[width=2in]{fig/avx算法运行时间与diff.png}
+\end{minipage}%
+}%
+\subfigure[OpenMP的执行时间和准确率.]{
+\begin{minipage}[t]{0.33\linewidth}
+\centering
+\includegraphics[width=2in]{fig/omp_diff.png}
+\end{minipage}%
+}%
+\centering
+\caption{不同并行优化算法的执行时间与准确率对比}
+\label{fig:diff}
+\end{figure}
+
+
+表，如表\ref{table:t1}所示。
+\begin{table}[!htbp]
+  \centering
+  \begin{tabular}{ccccccccccc}
+  \toprule  
+  N/n$\backslash$Algo& naive-conv& naive-pool& omp-conv& omp-pool\\
+  \midrule
+  64/2& 0.0167& 0.01255& 0.04142& 0.03799\\
+  64/4& 0.03599&0.0394& 0.0458& 0.0421\\
+  \bottomrule
+  \end{tabular}
+  \caption{性能测试结果(4线程)(单位:ms)}
+  \label{table:t1}
+\end{table}
+
+带单元格表格，如表\ref{table:t2}所示。
+\begin{table}[!htbp]
+  \centering
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+  \hline
+  \multicolumn{2}{|c|}{ \multirow{2}*{$Cost$} }& \multicolumn{5}{c|}{To}\\
+  \cline{3-7}
+  \multicolumn{2}{|c|}{}&$A$&$B$&$C$&$D$&$E$\\
+  \hline
+  \multirow{3}*{From}&$B$&7&0&1&3&8\\
+  \cline{2-7}
+  &$C$&8&1&0&2&7\\
+  \cline{2-7}
+  &$D$&8&3&2&0&5\\
+  \hline
+  \end{tabular}
+  \caption{结点C距离向量表(无毒性逆转)}
+  \label{table:t2}
+\end{table}
+
+推荐你们使用这个网站，将数据填进去，设置好格式之后就可以自动生成表格的latex代码。
+
+\href{https://www.tablesgenerator.com/}{TableGenerator}
+
+\section{其他会用到}
+\subsection{枚举}
+带标号枚举
+\begin{enumerate}
+  \item 1
+  \item 2
+\end{enumerate}
+
+不带标号枚举
+\begin{itemize}
+  \item 1
+  \item 2
+\end{itemize}
+
+\subsection{公式}
+
+多行公式
+\begin{align}
+  a+b = a + b \\
+  \frac{a+b}{a-b}
+\end{align}
+\begin{equation}
+    a+b = a + b \\
+  \frac{a+b}{a-b}
+\end{equation}
+
+单行公式：$$\sum^N_{i=1}$$
+行内公式：$\sum^N_{i=1}$
+
+推荐你们使用\textit{Mathpix Snip}。是一个公式识别软件，可以自动生成公式对应的latex代码。
+
+\subsection{链接}
+参考文献\cite{quinn1994parallel}\cite{golub2014scientific}\cite{joseph2022parallel}
+\textbf{超链接}  \href{http://youtube.com/}{YouTube}
+
+\fi
+
+\newpage
+\bibliographystyle{plain}
+\bibliography{reference.bib} 
+
+\end{document}
