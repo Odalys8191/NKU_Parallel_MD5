@@ -1,0 +1,20 @@
+# started on Tue May 26 20:22:45 2026
+
+
+ Performance counter stats for './main':
+
+         37,894.32 msec task-clock:u              #    1.003 CPUs utilized          
+                 0      context-switches:u        #    0.000 K/sec                  
+                 0      cpu-migrations:u          #    0.000 K/sec                  
+            92,862      page-faults:u             #    0.002 M/sec                  
+    95,685,450,544      cycles:u                  #    2.525 GHz                    
+    42,384,433,423      instructions:u            #    0.44  insn per cycle         
+   <not supported>      branches:u                                                  
+       690,551,165      branch-misses:u                                             
+
+      37.764262132 seconds time elapsed
+
+      37.177219000 seconds user
+       0.587924000 seconds sys
+
+
