@@ -1,8 +1,14 @@
+#ifndef PCFG_H
+#define PCFG_H
+
 #include <string>
 #include <iostream>
 #include <unordered_map>
 #include <queue>
+#include <vector>
+#ifdef GUESS_USE_OPENMP
 #include <omp.h>
+#endif
 // #include <chrono>   
 // using namespace chrono;
 using namespace std;
@@ -157,6 +163,15 @@ public:
 
     // 将优先队列最前面的一个PT
     void PopNext();
+
+    // MPI PT-level scheduling: remove several top PTs without generating guesses.
+    vector<PT> ExtractTopPTs(size_t count);
+
+    // Insert a PT into the global queue while preserving descending probability.
+    void InsertPT(PT pt);
+
     int total_guesses = 0;
     vector<string> guesses;
 };
+
+#endif

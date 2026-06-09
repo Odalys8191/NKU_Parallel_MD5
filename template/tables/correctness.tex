@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\caption{现有日志中的任务划分与计数检查}
+\label{tab:correctness}
+\small
+\begin{tabularx}{\textwidth}{l c c c c X}
+\toprule
+模式 & 进程数 & 运行数 & 候选数/次 & MD5 自测 & 日志检查结果 \\
+\midrule
+batch-hash & 1/2/4/8 & 20 & 10,000,000 & 全部 PASS &
+候选数与哈希数相等，各 rank 候选数之和等于全局计数。\\
+pt-parallel & 1/2/4/8 & 12 & 1,000,000 & 全部 PASS &
+除候选计数守恒外，各 rank 的 PT task 数之和等于全局 PT task 数。\\
+pt-parallel & 1/2/4/8 & 60 & 10,000,000 & 全部 PASS &
+正式性能运行未出现任务丢失、重复计数、MD5 失败或 MPI fatal。\\
+\bottomrule
+\end{tabularx}
+\end{table}

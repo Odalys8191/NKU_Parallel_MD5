@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\caption{基础 batch-hash 模式的进程扩展结果（5 次中位数）}
+\label{tab:basic-performance}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+进程数 & 总时间/s & 训练后时间/s & Hash/s & 加速比 & 并行效率 \\
+\midrule
+1 & 47.931 & 7.970 & 1.263 & 1.000 & 100.0\% \\
+2 & 51.816 & 9.135 & 0.910 & 0.925 & 46.3\% \\
+4 & 35.410 & 4.769 & 0.246 & 1.354 & 33.8\% \\
+8 & 71.141 & 12.840 & 0.234 & 0.674 & 8.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}

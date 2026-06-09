@@ -1,0 +1,6 @@
+Lowering default frequency rate to 250.
+Please consider tweaking /proc/sys/kernel/perf_event_max_sample_rate.
+[train_timing] passwords=3009999 mode=serial threads=1 read_seconds=1.097771 parse_stat_seconds=50.853238 merge_seconds=0.000000
+[train_timing] sort_prob_order_seconds=22.212693
+[ perf record: Woken up 22 times to write data ]
+[ perf record: Captured and wrote 6.247 MB logs/mpi_login_perf/perf_n4.data (42707 samples) ]

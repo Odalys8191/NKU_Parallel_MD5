@@ -1,0 +1,1631 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 42K of event 'cycles:u'
+# Event count (approx.): 400481323057
+#
+# Children      Self  Command          Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+# ........  ........  ...............  .....................  .........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+   100.00%     0.00%  main             main                   [.] _start
+            |
+            ---_start
+               __libc_start_main
+               |          
+               |--30.57%--0xffff829db000
+               |          main
+               |          |          
+               |           --30.21%--RunMpiPasswordGuessing
+               |                     |          
+               |                      --30.01%--PMPI_Bcast
+               |                                MPIR_Bcast_impl
+               |                                MPIR_Bcast
+               |                                MPIR_Bcast_intra
+               |                                |          
+               |                                 --29.86%--0xffff82e9a12c
+               |                                           MPIC_Recv
+               |                                           |          
+               |                                            --29.86%--MPIC_Wait
+               |                                                      |          
+               |                                                       --28.81%--MPIDI_CH3I_Progress
+               |                                                                 |          
+               |                                                                  --1.81%--MPID_nem_tcp_connpoll
+               |          
+               |--23.98%--0xffffa9f2b000
+               |          main
+               |          |          
+               |           --23.91%--RunMpiPasswordGuessing
+               |                     |          
+               |                     |--12.67%--model::train
+               |                     |          |          
+               |                     |          |--7.96%--model::FindPT
+               |                     |          |          
+               |                     |           --4.28%--model::parse
+               |                     |                     |          
+               |                     |                      --2.97%--segment::insert
+               |                     |                                |          
+               |                     |                                |--1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |                     |                                |          
+               |                     |                                 --0.62%--std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+               |                     |          
+               |                     |--4.87%--model::order
+               |                     |          |          
+               |                     |           --4.58%--segment::order
+               |                     |                     |          
+               |                     |                     |--3.22%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          
+               |                     |                     |          |--2.34%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          |          
+               |                     |                     |          |          |--1.60%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          |          |          
+               |                     |                     |          |          |           --1.02%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          |                     |          
+               |                     |                     |          |          |                      --0.64%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          |          
+               |                     |                     |          |           --0.58%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |                     |                     |          |                     |          
+               |                     |                     |          |                      --0.51%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |                     |                     |          |          
+               |                     |                     |           --0.63%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |                     |                     |                     |          
+               |                     |                     |                      --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |                     |                     |          
+               |                     |                      --0.59%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |                     |                                |          
+               |                     |                                 --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |                     |          
+               |                     |--4.28%--model::FindPT
+               |                     |          
+               |                     |--0.74%--PMPI_Bcast
+               |                     |          MPIR_Bcast_impl
+               |                     |          MPIR_Bcast
+               |                     |          MPIR_Bcast_intra
+               |                     |          0xffffaa3e9f48
+               |                     |          MPIC_Send
+               |                     |          |          
+               |                     |           --0.70%--MPIC_Wait
+               |                     |                     |          
+               |                     |                      --0.65%--MPIDI_CH3I_Progress
+               |                     |          
+               |                      --0.64%--PriorityQueue::~PriorityQueue
+               |                                |          
+               |                                 --0.54%--std::vector<segment, std::allocator<segment> >::~vector
+               |          
+               |--22.83%--0xffffb9e0b000
+               |          main
+               |          |          
+               |           --22.46%--RunMpiPasswordGuessing
+               |                     |          
+               |                      --22.25%--PMPI_Bcast
+               |                                MPIR_Bcast_impl
+               |                                MPIR_Bcast
+               |                                MPIR_Bcast_intra
+               |                                0xffffba2ca12c
+               |                                MPIC_Recv
+               |                                MPIC_Wait
+               |                                |          
+               |                                 --21.41%--MPIDI_CH3I_Progress
+               |                                           |          
+               |                                            --1.29%--MPID_nem_tcp_connpoll
+               |          
+                --22.62%--0xffff96e0b000
+                          main
+                          |          
+                           --22.23%--RunMpiPasswordGuessing
+                                     |          
+                                      --22.05%--PMPI_Bcast
+                                                MPIR_Bcast_impl
+                                                MPIR_Bcast
+                                                MPIR_Bcast_intra
+                                                0xffff972ca12c
+                                                MPIC_Recv
+                                                |          
+                                                 --22.05%--MPIC_Wait
+                                                           |          
+                                                            --21.29%--MPIDI_CH3I_Progress
+                                                                      |          
+                                                                       --1.27%--MPID_nem_tcp_connpoll
+
+   100.00%     0.00%  main             libc.so.6              [.] __libc_start_main
+            |
+            ---__libc_start_main
+               |          
+               |--30.57%--0xffff829db000
+               |          main
+               |          |          
+               |           --30.21%--RunMpiPasswordGuessing
+               |                     |          
+               |                      --30.01%--PMPI_Bcast
+               |                                MPIR_Bcast_impl
+               |                                MPIR_Bcast
+               |                                MPIR_Bcast_intra
+               |                                |          
+               |                                 --29.86%--0xffff82e9a12c
+               |                                           MPIC_Recv
+               |                                           |          
+               |                                            --29.86%--MPIC_Wait
+               |                                                      |          
+               |                                                       --28.81%--MPIDI_CH3I_Progress
+               |                                                                 |          
+               |                                                                  --1.81%--MPID_nem_tcp_connpoll
+               |          
+               |--23.98%--0xffffa9f2b000
+               |          main
+               |          |          
+               |           --23.91%--RunMpiPasswordGuessing
+               |                     |          
+               |                     |--12.67%--model::train
+               |                     |          |          
+               |                     |          |--7.96%--model::FindPT
+               |                     |          |          
+               |                     |           --4.28%--model::parse
+               |                     |                     |          
+               |                     |                      --2.97%--segment::insert
+               |                     |                                |          
+               |                     |                                |--1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |                     |                                |          
+               |                     |                                 --0.62%--std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+               |                     |          
+               |                     |--4.87%--model::order
+               |                     |          |          
+               |                     |           --4.58%--segment::order
+               |                     |                     |          
+               |                     |                     |--3.22%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          
+               |                     |                     |          |--2.34%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          |          
+               |                     |                     |          |          |--1.60%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          |          |          
+               |                     |                     |          |          |           --1.02%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          |                     |          
+               |                     |                     |          |          |                      --0.64%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |                     |                     |          |          |          
+               |                     |                     |          |           --0.58%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |                     |                     |          |                     |          
+               |                     |                     |          |                      --0.51%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |                     |                     |          |          
+               |                     |                     |           --0.63%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |                     |                     |                     |          
+               |                     |                     |                      --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |                     |                     |          
+               |                     |                      --0.59%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |                     |                                |          
+               |                     |                                 --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |                     |          
+               |                     |--4.28%--model::FindPT
+               |                     |          
+               |                     |--0.74%--PMPI_Bcast
+               |                     |          MPIR_Bcast_impl
+               |                     |          MPIR_Bcast
+               |                     |          MPIR_Bcast_intra
+               |                     |          0xffffaa3e9f48
+               |                     |          MPIC_Send
+               |                     |          |          
+               |                     |           --0.70%--MPIC_Wait
+               |                     |                     |          
+               |                     |                      --0.65%--MPIDI_CH3I_Progress
+               |                     |          
+               |                      --0.64%--PriorityQueue::~PriorityQueue
+               |                                |          
+               |                                 --0.54%--std::vector<segment, std::allocator<segment> >::~vector
+               |          
+               |--22.83%--0xffffb9e0b000
+               |          main
+               |          |          
+               |           --22.46%--RunMpiPasswordGuessing
+               |                     |          
+               |                      --22.25%--PMPI_Bcast
+               |                                MPIR_Bcast_impl
+               |                                MPIR_Bcast
+               |                                MPIR_Bcast_intra
+               |                                0xffffba2ca12c
+               |                                MPIC_Recv
+               |                                MPIC_Wait
+               |                                |          
+               |                                 --21.41%--MPIDI_CH3I_Progress
+               |                                           |          
+               |                                            --1.29%--MPID_nem_tcp_connpoll
+               |          
+                --22.62%--0xffff96e0b000
+                          main
+                          |          
+                           --22.23%--RunMpiPasswordGuessing
+                                     |          
+                                      --22.05%--PMPI_Bcast
+                                                MPIR_Bcast_impl
+                                                MPIR_Bcast
+                                                MPIR_Bcast_intra
+                                                0xffff972ca12c
+                                                MPIC_Recv
+                                                |          
+                                                 --22.05%--MPIC_Wait
+                                                           |          
+                                                            --21.29%--MPIDI_CH3I_Progress
+                                                                      |          
+                                                                       --1.27%--MPID_nem_tcp_connpoll
+
+   100.00%     0.00%  main             main                   [.] main
+            |
+            ---main
+               |          
+               |--98.80%--RunMpiPasswordGuessing
+               |          |          
+               |          |--75.05%--PMPI_Bcast
+               |          |          MPIR_Bcast_impl
+               |          |          MPIR_Bcast
+               |          |          MPIR_Bcast_intra
+               |          |          |          
+               |          |          |--29.86%--0xffff82e9a12c
+               |          |          |          MPIC_Recv
+               |          |          |          |          
+               |          |          |           --29.86%--MPIC_Wait
+               |          |          |                     |          
+               |          |          |                      --28.81%--MPIDI_CH3I_Progress
+               |          |          |                                |          
+               |          |          |                                 --1.81%--MPID_nem_tcp_connpoll
+               |          |          |          
+               |          |          |--22.25%--0xffffba2ca12c
+               |          |          |          MPIC_Recv
+               |          |          |          MPIC_Wait
+               |          |          |          |          
+               |          |          |           --21.41%--MPIDI_CH3I_Progress
+               |          |          |                     |          
+               |          |          |                      --1.29%--MPID_nem_tcp_connpoll
+               |          |          |          
+               |          |          |--22.05%--0xffff972ca12c
+               |          |          |          MPIC_Recv
+               |          |          |          |          
+               |          |          |           --22.05%--MPIC_Wait
+               |          |          |                     |          
+               |          |          |                      --21.29%--MPIDI_CH3I_Progress
+               |          |          |                                |          
+               |          |          |                                 --1.27%--MPID_nem_tcp_connpoll
+               |          |          |          
+               |          |           --0.74%--0xffffaa3e9f48
+               |          |                     MPIC_Send
+               |          |                     |          
+               |          |                      --0.70%--MPIC_Wait
+               |          |                                |          
+               |          |                                 --0.65%--MPIDI_CH3I_Progress
+               |          |          
+               |          |--12.67%--model::train
+               |          |          |          
+               |          |          |--7.96%--model::FindPT
+               |          |          |          
+               |          |           --4.28%--model::parse
+               |          |                     |          
+               |          |                      --2.97%--segment::insert
+               |          |                                |          
+               |          |                                |--1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |          |                                |          
+               |          |                                 --0.62%--std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+               |          |          
+               |          |--4.87%--model::order
+               |          |          |          
+               |          |           --4.58%--segment::order
+               |          |                     |          
+               |          |                     |--3.22%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |                     |          |          
+               |          |                     |          |--2.34%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |                     |          |          |          
+               |          |                     |          |          |--1.60%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |                     |          |          |          |          
+               |          |                     |          |          |           --1.02%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |                     |          |          |                     |          
+               |          |                     |          |          |                      --0.64%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |                     |          |          |          
+               |          |                     |          |           --0.58%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |          |                     |          |                     |          
+               |          |                     |          |                      --0.51%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |          |                     |          |          
+               |          |                     |           --0.63%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |          |                     |                     |          
+               |          |                     |                      --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |          |                     |          
+               |          |                      --0.59%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |          |                                |          
+               |          |                                 --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |          |          
+               |          |--4.28%--model::FindPT
+               |          |          
+               |          |--0.64%--PriorityQueue::~PriorityQueue
+               |          |          |          
+               |          |           --0.54%--std::vector<segment, std::allocator<segment> >::~vector
+               |          |          
+               |           --0.64%--MD5HashBatchDiscard
+               |          
+                --1.06%--PMPI_Finalize
+                          MPID_Finalize
+                          MPIDI_CH3U_VC_WaitForClose
+                          |          
+                           --0.96%--MPIDI_CH3I_Progress
+
+    98.80%     0.05%  main             main                   [.] RunMpiPasswordGuessing
+            |          
+             --98.75%--RunMpiPasswordGuessing
+                       |          
+                       |--75.05%--PMPI_Bcast
+                       |          MPIR_Bcast_impl
+                       |          MPIR_Bcast
+                       |          MPIR_Bcast_intra
+                       |          |          
+                       |          |--29.86%--0xffff82e9a12c
+                       |          |          MPIC_Recv
+                       |          |          |          
+                       |          |           --29.86%--MPIC_Wait
+                       |          |                     |          
+                       |          |                      --28.81%--MPIDI_CH3I_Progress
+                       |          |                                |          
+                       |          |                                 --1.81%--MPID_nem_tcp_connpoll
+                       |          |          
+                       |          |--22.25%--0xffffba2ca12c
+                       |          |          MPIC_Recv
+                       |          |          MPIC_Wait
+                       |          |          |          
+                       |          |           --21.41%--MPIDI_CH3I_Progress
+                       |          |                     |          
+                       |          |                      --1.29%--MPID_nem_tcp_connpoll
+                       |          |          
+                       |          |--22.05%--0xffff972ca12c
+                       |          |          MPIC_Recv
+                       |          |          |          
+                       |          |           --22.05%--MPIC_Wait
+                       |          |                     |          
+                       |          |                      --21.29%--MPIDI_CH3I_Progress
+                       |          |                                |          
+                       |          |                                 --1.27%--MPID_nem_tcp_connpoll
+                       |          |          
+                       |           --0.74%--0xffffaa3e9f48
+                       |                     MPIC_Send
+                       |                     |          
+                       |                      --0.70%--MPIC_Wait
+                       |                                |          
+                       |                                 --0.65%--MPIDI_CH3I_Progress
+                       |          
+                       |--12.67%--model::train
+                       |          |          
+                       |          |--7.96%--model::FindPT
+                       |          |          
+                       |           --4.28%--model::parse
+                       |                     |          
+                       |                      --2.97%--segment::insert
+                       |                                |          
+                       |                                |--1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                       |                                |          
+                       |                                 --0.62%--std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+                       |          
+                       |--4.87%--model::order
+                       |          |          
+                       |           --4.58%--segment::order
+                       |                     |          
+                       |                     |--3.22%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |                     |          |          
+                       |                     |          |--2.34%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |                     |          |          |          
+                       |                     |          |          |--1.60%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |                     |          |          |          |          
+                       |                     |          |          |           --1.02%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |                     |          |          |                     |          
+                       |                     |          |          |                      --0.64%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |                     |          |          |          
+                       |                     |          |           --0.58%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                       |                     |          |                     |          
+                       |                     |          |                      --0.51%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                       |                     |          |          
+                       |                     |           --0.63%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                       |                     |                     |          
+                       |                     |                      --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                       |                     |          
+                       |                      --0.59%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                       |                                |          
+                       |                                 --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                       |          
+                       |--4.28%--model::FindPT
+                       |          
+                       |--0.64%--PriorityQueue::~PriorityQueue
+                       |          |          
+                       |           --0.54%--std::vector<segment, std::allocator<segment> >::~vector
+                       |          
+                        --0.64%--MD5HashBatchDiscard
+
+    75.05%     0.00%  main             libmpi.so.12.1.1       [.] MPIR_Bcast_impl
+            |
+            ---MPIR_Bcast_impl
+               MPIR_Bcast
+               MPIR_Bcast_intra
+               |          
+               |--29.86%--0xffff82e9a12c
+               |          MPIC_Recv
+               |          |          
+               |           --29.86%--MPIC_Wait
+               |                     |          
+               |                      --28.81%--MPIDI_CH3I_Progress
+               |                                |          
+               |                                 --1.81%--MPID_nem_tcp_connpoll
+               |          
+               |--22.25%--0xffffba2ca12c
+               |          MPIC_Recv
+               |          MPIC_Wait
+               |          |          
+               |           --21.41%--MPIDI_CH3I_Progress
+               |                     |          
+               |                      --1.29%--MPID_nem_tcp_connpoll
+               |          
+               |--22.05%--0xffff972ca12c
+               |          MPIC_Recv
+               |          |          
+               |           --22.05%--MPIC_Wait
+               |                     |          
+               |                      --21.29%--MPIDI_CH3I_Progress
+               |                                |          
+               |                                 --1.27%--MPID_nem_tcp_connpoll
+               |          
+                --0.74%--0xffffaa3e9f48
+                          MPIC_Send
+                          |          
+                           --0.70%--MPIC_Wait
+                                     |          
+                                      --0.65%--MPIDI_CH3I_Progress
+
+    75.05%     0.00%  main             libmpi.so.12.1.1       [.] MPIR_Bcast
+            |
+            ---MPIR_Bcast
+               MPIR_Bcast_intra
+               |          
+               |--29.86%--0xffff82e9a12c
+               |          MPIC_Recv
+               |          |          
+               |           --29.86%--MPIC_Wait
+               |                     |          
+               |                      --28.81%--MPIDI_CH3I_Progress
+               |                                |          
+               |                                 --1.81%--MPID_nem_tcp_connpoll
+               |          
+               |--22.25%--0xffffba2ca12c
+               |          MPIC_Recv
+               |          MPIC_Wait
+               |          |          
+               |           --21.41%--MPIDI_CH3I_Progress
+               |                     |          
+               |                      --1.29%--MPID_nem_tcp_connpoll
+               |          
+               |--22.05%--0xffff972ca12c
+               |          MPIC_Recv
+               |          |          
+               |           --22.05%--MPIC_Wait
+               |                     |          
+               |                      --21.29%--MPIDI_CH3I_Progress
+               |                                |          
+               |                                 --1.27%--MPID_nem_tcp_connpoll
+               |          
+                --0.74%--0xffffaa3e9f48
+                          MPIC_Send
+                          |          
+                           --0.70%--MPIC_Wait
+                                     |          
+                                      --0.65%--MPIDI_CH3I_Progress
+
+    75.05%     0.00%  main             libmpi.so.12.1.1       [.] MPIR_Bcast_intra
+            |
+            ---MPIR_Bcast_intra
+               |          
+               |--29.86%--0xffff82e9a12c
+               |          MPIC_Recv
+               |          |          
+               |           --29.86%--MPIC_Wait
+               |                     |          
+               |                      --28.81%--MPIDI_CH3I_Progress
+               |                                |          
+               |                                 --1.81%--MPID_nem_tcp_connpoll
+               |          
+               |--22.25%--0xffffba2ca12c
+               |          MPIC_Recv
+               |          MPIC_Wait
+               |          |          
+               |           --21.41%--MPIDI_CH3I_Progress
+               |                     |          
+               |                      --1.29%--MPID_nem_tcp_connpoll
+               |          
+               |--22.05%--0xffff972ca12c
+               |          MPIC_Recv
+               |          |          
+               |           --22.05%--MPIC_Wait
+               |                     |          
+               |                      --21.29%--MPIDI_CH3I_Progress
+               |                                |          
+               |                                 --1.27%--MPID_nem_tcp_connpoll
+               |          
+                --0.74%--0xffffaa3e9f48
+                          MPIC_Send
+                          |          
+                           --0.70%--MPIC_Wait
+                                     |          
+                                      --0.65%--MPIDI_CH3I_Progress
+
+    75.05%     0.00%  main             libmpi.so.12.1.1       [.] PMPI_Bcast
+            |
+            ---PMPI_Bcast
+               MPIR_Bcast_impl
+               MPIR_Bcast
+               MPIR_Bcast_intra
+               |          
+               |--29.86%--0xffff82e9a12c
+               |          MPIC_Recv
+               |          |          
+               |           --29.86%--MPIC_Wait
+               |                     |          
+               |                      --28.81%--MPIDI_CH3I_Progress
+               |                                |          
+               |                                 --1.81%--MPID_nem_tcp_connpoll
+               |          
+               |--22.25%--0xffffba2ca12c
+               |          MPIC_Recv
+               |          MPIC_Wait
+               |          |          
+               |           --21.41%--MPIDI_CH3I_Progress
+               |                     |          
+               |                      --1.29%--MPID_nem_tcp_connpoll
+               |          
+               |--22.05%--0xffff972ca12c
+               |          MPIC_Recv
+               |          |          
+               |           --22.05%--MPIC_Wait
+               |                     |          
+               |                      --21.29%--MPIDI_CH3I_Progress
+               |                                |          
+               |                                 --1.27%--MPID_nem_tcp_connpoll
+               |          
+                --0.74%--0xffffaa3e9f48
+                          MPIC_Send
+                          |          
+                           --0.70%--MPIC_Wait
+                                     |          
+                                      --0.65%--MPIDI_CH3I_Progress
+
+    74.99%     0.00%  main             libmpi.so.12.1.1       [.] MPIC_Wait
+            |
+            ---MPIC_Wait
+               |          
+               |--72.28%--MPIDI_CH3I_Progress
+               |          |          
+               |           --4.41%--MPID_nem_tcp_connpoll
+               |          
+               |--1.03%--MPID_nem_tcp_connpoll
+               |          
+               |--0.70%--MPID_nem_network_poll
+               |          
+                --0.63%--MPIDU_Sched_are_pending
+
+    74.17%     0.00%  main             libmpi.so.12.1.1       [.] MPIC_Recv
+            |
+            ---MPIC_Recv
+               |          
+                --74.16%--MPIC_Wait
+                          |          
+                          |--71.51%--MPIDI_CH3I_Progress
+                          |          |          
+                          |           --4.38%--MPID_nem_tcp_connpoll
+                          |          
+                          |--0.99%--MPID_nem_tcp_connpoll
+                          |          
+                          |--0.70%--MPID_nem_network_poll
+                          |          
+                           --0.63%--MPIDU_Sched_are_pending
+
+    73.23%    68.47%  main             libmpi.so.12.1.1       [.] MPIDI_CH3I_Progress
+            |          
+            |--68.47%--_start
+            |          __libc_start_main
+            |          |          
+            |          |--27.35%--0xffff829db000
+            |          |          main
+            |          |          |          
+            |          |           --27.07%--RunMpiPasswordGuessing
+            |          |                     |          
+            |          |                      --27.07%--PMPI_Bcast
+            |          |                                MPIR_Bcast_impl
+            |          |                                MPIR_Bcast
+            |          |                                MPIR_Bcast_intra
+            |          |                                |          
+            |          |                                 --26.99%--0xffff82e9a12c
+            |          |                                           MPIC_Recv
+            |          |                                           MPIC_Wait
+            |          |                                           MPIDI_CH3I_Progress
+            |          |          
+            |          |--20.40%--0xffffb9e0b000
+            |          |          main
+            |          |          |          
+            |          |           --20.11%--RunMpiPasswordGuessing
+            |          |                     PMPI_Bcast
+            |          |                     MPIR_Bcast_impl
+            |          |                     MPIR_Bcast
+            |          |                     MPIR_Bcast_intra
+            |          |                     0xffffba2ca12c
+            |          |                     MPIC_Recv
+            |          |                     MPIC_Wait
+            |          |                     MPIDI_CH3I_Progress
+            |          |          
+            |           --20.27%--0xffff96e0b000
+            |                     main
+            |                     |          
+            |                      --19.99%--RunMpiPasswordGuessing
+            |                                PMPI_Bcast
+            |                                MPIR_Bcast_impl
+            |                                MPIR_Bcast
+            |                                MPIR_Bcast_intra
+            |                                0xffff972ca12c
+            |                                MPIC_Recv
+            |                                MPIC_Wait
+            |                                MPIDI_CH3I_Progress
+            |          
+             --4.76%--MPIDI_CH3I_Progress
+                       |          
+                        --4.44%--MPID_nem_tcp_connpoll
+
+    30.57%     0.00%  main             libc.so.6              [.] 0x0000ffff829db000
+            |
+            ---0xffff829db000
+               main
+               |          
+                --30.21%--RunMpiPasswordGuessing
+                          |          
+                           --30.01%--PMPI_Bcast
+                                     MPIR_Bcast_impl
+                                     MPIR_Bcast
+                                     MPIR_Bcast_intra
+                                     |          
+                                      --29.86%--0xffff82e9a12c
+                                                MPIC_Recv
+                                                |          
+                                                 --29.86%--MPIC_Wait
+                                                           |          
+                                                            --28.81%--MPIDI_CH3I_Progress
+                                                                      |          
+                                                                       --1.81%--MPID_nem_tcp_connpoll
+
+    29.86%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82e9a12c
+            |
+            ---0xffff82e9a12c
+               MPIC_Recv
+               |          
+                --29.86%--MPIC_Wait
+                          |          
+                           --28.81%--MPIDI_CH3I_Progress
+                                     |          
+                                      --1.81%--MPID_nem_tcp_connpoll
+
+    23.98%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f2b000
+            |
+            ---0xffffa9f2b000
+               main
+               |          
+                --23.91%--RunMpiPasswordGuessing
+                          |          
+                          |--12.67%--model::train
+                          |          |          
+                          |          |--7.96%--model::FindPT
+                          |          |          
+                          |           --4.28%--model::parse
+                          |                     |          
+                          |                      --2.97%--segment::insert
+                          |                                |          
+                          |                                |--1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                          |                                |          
+                          |                                 --0.62%--std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+                          |          
+                          |--4.87%--model::order
+                          |          |          
+                          |           --4.58%--segment::order
+                          |                     |          
+                          |                     |--3.22%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |                     |          |          
+                          |                     |          |--2.34%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |                     |          |          |          
+                          |                     |          |          |--1.60%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |                     |          |          |          |          
+                          |                     |          |          |           --1.02%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |                     |          |          |                     |          
+                          |                     |          |          |                      --0.64%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |                     |          |          |          
+                          |                     |          |           --0.58%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                          |                     |          |                     |          
+                          |                     |          |                      --0.51%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                          |                     |          |          
+                          |                     |           --0.63%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                          |                     |                     |          
+                          |                     |                      --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                          |                     |          
+                          |                      --0.59%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                          |                                |          
+                          |                                 --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                          |          
+                          |--4.28%--model::FindPT
+                          |          
+                          |--0.74%--PMPI_Bcast
+                          |          MPIR_Bcast_impl
+                          |          MPIR_Bcast
+                          |          MPIR_Bcast_intra
+                          |          0xffffaa3e9f48
+                          |          MPIC_Send
+                          |          |          
+                          |           --0.70%--MPIC_Wait
+                          |                     |          
+                          |                      --0.65%--MPIDI_CH3I_Progress
+                          |          
+                           --0.64%--PriorityQueue::~PriorityQueue
+                                     |          
+                                      --0.54%--std::vector<segment, std::allocator<segment> >::~vector
+
+    22.83%     0.00%  main             libc.so.6              [.] 0x0000ffffb9e0b000
+            |
+            ---0xffffb9e0b000
+               main
+               |          
+                --22.46%--RunMpiPasswordGuessing
+                          |          
+                           --22.25%--PMPI_Bcast
+                                     MPIR_Bcast_impl
+                                     MPIR_Bcast
+                                     MPIR_Bcast_intra
+                                     0xffffba2ca12c
+                                     MPIC_Recv
+                                     MPIC_Wait
+                                     |          
+                                      --21.41%--MPIDI_CH3I_Progress
+                                                |          
+                                                 --1.29%--MPID_nem_tcp_connpoll
+
+    22.62%     0.00%  main             libc.so.6              [.] 0x0000ffff96e0b000
+            |
+            ---0xffff96e0b000
+               main
+               |          
+                --22.23%--RunMpiPasswordGuessing
+                          |          
+                           --22.05%--PMPI_Bcast
+                                     MPIR_Bcast_impl
+                                     MPIR_Bcast
+                                     MPIR_Bcast_intra
+                                     0xffff972ca12c
+                                     MPIC_Recv
+                                     |          
+                                      --22.05%--MPIC_Wait
+                                                |          
+                                                 --21.29%--MPIDI_CH3I_Progress
+                                                           |          
+                                                            --1.27%--MPID_nem_tcp_connpoll
+
+    22.25%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffba2ca12c
+            |
+            ---0xffffba2ca12c
+               MPIC_Recv
+               MPIC_Wait
+               |          
+                --21.41%--MPIDI_CH3I_Progress
+                          |          
+                           --1.29%--MPID_nem_tcp_connpoll
+
+    22.05%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff972ca12c
+            |
+            ---0xffff972ca12c
+               MPIC_Recv
+               |          
+                --22.05%--MPIC_Wait
+                          |          
+                           --21.29%--MPIDI_CH3I_Progress
+                                     |          
+                                      --1.27%--MPID_nem_tcp_connpoll
+
+    12.67%     0.02%  main             main                   [.] model::train
+            |          
+             --12.65%--model::train
+                       |          
+                       |--7.96%--model::FindPT
+                       |          
+                        --4.28%--model::parse
+                                  |          
+                                   --2.97%--segment::insert
+                                             |          
+                                             |--1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                                             |          
+                                              --0.62%--std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+
+    12.24%    12.24%  main             main                   [.] model::FindPT
+            |
+            ---_start
+               __libc_start_main
+               0xffffa9f2b000
+               main
+               RunMpiPasswordGuessing
+               |          
+               |--7.96%--model::train
+               |          model::FindPT
+               |          
+                --4.28%--model::FindPT
+
+     5.62%     5.42%  main             libmpi.so.12.1.1       [.] MPID_nem_tcp_connpoll
+            |          
+             --5.42%--_start
+                       __libc_start_main
+                       |          
+                       |--2.19%--0xffff829db000
+                       |          main
+                       |          |          
+                       |           --2.14%--RunMpiPasswordGuessing
+                       |                     PMPI_Bcast
+                       |                     MPIR_Bcast_impl
+                       |                     MPIR_Bcast
+                       |                     MPIR_Bcast_intra
+                       |                     |          
+                       |                      --2.12%--0xffff82e9a12c
+                       |                                MPIC_Recv
+                       |                                MPIC_Wait
+                       |                                |          
+                       |                                 --1.74%--MPIDI_CH3I_Progress
+                       |                                           MPID_nem_tcp_connpoll
+                       |          
+                       |--1.60%--0xffffb9e0b000
+                       |          main
+                       |          |          
+                       |           --1.56%--RunMpiPasswordGuessing
+                       |                     PMPI_Bcast
+                       |                     MPIR_Bcast_impl
+                       |                     MPIR_Bcast
+                       |                     MPIR_Bcast_intra
+                       |                     0xffffba2ca12c
+                       |                     MPIC_Recv
+                       |                     MPIC_Wait
+                       |                     |          
+                       |                      --1.22%--MPIDI_CH3I_Progress
+                       |                                MPID_nem_tcp_connpoll
+                       |          
+                        --1.54%--0xffff96e0b000
+                                  main
+                                  |          
+                                   --1.49%--RunMpiPasswordGuessing
+                                             PMPI_Bcast
+                                             MPIR_Bcast_impl
+                                             MPIR_Bcast
+                                             MPIR_Bcast_intra
+                                             0xffff972ca12c
+                                             MPIC_Recv
+                                             MPIC_Wait
+                                             |          
+                                              --1.21%--MPIDI_CH3I_Progress
+                                                        MPID_nem_tcp_connpoll
+
+     4.99%     4.99%  main             main                   [.] std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+            |
+            ---_start
+               __libc_start_main
+               0xffffa9f2b000
+               main
+               RunMpiPasswordGuessing
+               |          
+               |--3.07%--model::order
+               |          segment::order
+               |          |          
+               |          |--2.18%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |          |          
+               |          |          |--1.61%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |          |          |          
+               |          |          |          |--1.09%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |          |          |          |          
+               |          |          |          |           --0.69%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+               |          |          |          |          
+               |          |          |           --0.51%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |          |          |                     std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |          |          |          
+               |          |           --0.57%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |          |                     std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |          |          
+               |           --0.57%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+               |                     std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+               |          
+                --1.92%--model::train
+                          model::parse
+                          segment::insert
+                          |          
+                           --1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+
+     4.87%     0.00%  main             main                   [.] model::order
+            |
+            ---model::order
+               |          
+                --4.58%--segment::order
+                          |          
+                          |--3.22%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |          |          
+                          |          |--2.34%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |          |          |          
+                          |          |          |--1.60%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |          |          |          |          
+                          |          |          |           --1.02%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |          |          |                     |          
+                          |          |          |                      --0.64%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                          |          |          |          
+                          |          |           --0.58%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                          |          |                     |          
+                          |          |                      --0.51%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                          |          |          
+                          |           --0.63%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                          |                     |          
+                          |                      --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                          |          
+                           --0.59%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                                     |          
+                                      --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+
+     4.58%     0.16%  main             main                   [.] segment::order
+            |          
+             --4.42%--segment::order
+                       |          
+                       |--3.22%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |          
+                       |          |--2.34%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |          |          
+                       |          |          |--1.60%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |          |          |          
+                       |          |          |           --1.02%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |          |                     |          
+                       |          |          |                      --0.64%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |          |          
+                       |          |           --0.58%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                       |          |                     |          
+                       |          |                      --0.51%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                       |          |          
+                       |           --0.63%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                       |                     |          
+                       |                      --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                       |          
+                        --0.59%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                                  |          
+                                   --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+
+     4.29%     0.20%  main             main                   [.] model::parse
+            |          
+             --4.09%--model::parse
+                       |          
+                        --2.97%--segment::insert
+                                  |          
+                                  |--1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                                  |          
+                                   --0.62%--std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+
+     3.75%     0.19%  main             main                   [.] std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+            |          
+             --3.56%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                       |          
+                        --3.15%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+
+     3.22%     0.45%  main             main                   [.] std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+            |          
+             --2.78%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          
+                       |--2.03%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |          
+                       |          |--1.37%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |          |          
+                       |          |           --0.87%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |                     |          
+                       |          |                      --0.54%--std::__introsort_loop<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+                       |          |          
+                       |           --0.58%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                       |                     |          
+                       |                      --0.51%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                       |          
+                        --0.63%--std::__detail::_Map_base<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true>, true>::operator[]
+                                  |          
+                                   --0.57%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+
+     2.97%     0.01%  main             main                   [.] segment::insert
+            |          
+             --2.95%--segment::insert
+                       |          
+                       |--1.84%--std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node
+                       |          
+                        --0.62%--std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+
+     1.06%     0.00%  main             libmpi.so.12.1.1       [.] PMPI_Finalize
+            |
+            ---PMPI_Finalize
+               MPID_Finalize
+               MPIDI_CH3U_VC_WaitForClose
+               |          
+                --0.96%--MPIDI_CH3I_Progress
+
+     1.06%     0.00%  main             libmpi.so.12.1.1       [.] MPID_Finalize
+            |
+            ---MPID_Finalize
+               MPIDI_CH3U_VC_WaitForClose
+               |          
+                --0.96%--MPIDI_CH3I_Progress
+
+     1.06%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3U_VC_WaitForClose
+            |
+            ---MPIDI_CH3U_VC_WaitForClose
+               |          
+                --0.96%--MPIDI_CH3I_Progress
+
+     0.88%     0.00%  main             libmpi.so.12.1.1       [.] MPIC_Send
+            |
+            ---MPIC_Send
+               |          
+                --0.83%--MPIC_Wait
+                          |          
+                           --0.77%--MPIDI_CH3I_Progress
+
+     0.86%     0.70%  main             main                   [.] std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+            |          
+             --0.70%--_start
+                       __libc_start_main
+                       0xffffa9f2b000
+                       main
+                       RunMpiPasswordGuessing
+                       model::train
+                       |          
+                        --0.70%--model::parse
+
+     0.82%     0.82%  main             main                   [.] std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::at
+            |
+            ---_start
+               __libc_start_main
+               0xffffa9f2b000
+               main
+               RunMpiPasswordGuessing
+               model::order
+               |          
+                --0.59%--segment::order
+
+     0.74%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa3e9f48
+            |
+            ---0xffffaa3e9f48
+               MPIC_Send
+               |          
+                --0.70%--MPIC_Wait
+                          |          
+                           --0.65%--MPIDI_CH3I_Progress
+
+     0.72%     0.72%  main             libmpi.so.12.1.1       [.] MPID_nem_network_poll
+            |
+            ---_start
+               __libc_start_main
+
+     0.64%     0.64%  main             libmpi.so.12.1.1       [.] MPIDU_Sched_are_pending
+            |
+            ---_start
+               __libc_start_main
+
+     0.64%     0.01%  main             main                   [.] PriorityQueue::~PriorityQueue
+            |          
+             --0.63%--PriorityQueue::~PriorityQueue
+                       |          
+                        --0.54%--std::vector<segment, std::allocator<segment> >::~vector
+
+     0.64%     0.64%  main             main                   [.] MD5HashBatchDiscard
+            |
+            ---_start
+               __libc_start_main
+
+     0.58%     0.10%  main             libc.so.6              [.] cfree
+     0.54%     0.12%  main             main                   [.] std::vector<segment, std::allocator<segment> >::~vector
+     0.38%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f900d8
+     0.36%     0.09%  main             main                   [.] PriorityQueue::PopNext
+     0.34%     0.01%  main             main                   [.] std::__unguarded_linear_insert<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, __gnu_cxx::__ops::_Val_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+     0.26%     0.26%  main             main                   [.] segment::segment
+     0.26%     0.26%  main             libmpi.so.12.1.1       [.] MPIDU_Sched_are_pending@plt
+     0.25%     0.25%  main             main                   [.] std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_rehash
+     0.21%     0.06%  main             main                   [.] AppendGuessesSerial
+     0.21%     0.00%  main             main                   [.] PriorityQueue::Generate
+     0.21%     0.04%  main             libc.so.6              [.] __poll
+     0.20%     0.03%  main             main                   [.] PT::PT
+     0.18%     0.10%  main             libmpi.so.12.1.1       [.] MPIDI_CH3I_Shm_send_progress
+     0.17%     0.00%  main             [unknown]              [.] 0xffffcb7c9d0f2560
+     0.17%     0.17%  main             [unknown]              [k] 0xffffcb7c9d110424
+     0.17%     0.00%  main             [unknown]              [.] 0xffffcb7c9deec8b8
+     0.17%     0.00%  main             [unknown]              [.] 0xffffcb7c9deebf40
+     0.17%     0.00%  main             [unknown]              [.] 0xffffcb7c9d110538
+     0.17%     0.01%  main             libstdc++.so.6.0.28    [.] operator new
+     0.15%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8ebac
+     0.14%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82e99f48
+     0.14%     0.11%  main             main                   [.] PT::~PT
+     0.14%     0.14%  main             libc.so.6              [.] 0x000000000008e9ac
+     0.14%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e9ac
+     0.13%     0.04%  main             libstdc++.so.6.0.28    [.] std::operator>><char, std::char_traits<char>, std::allocator<char> >
+     0.13%     0.01%  main             main                   [.] std::_Hashtable<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_insert_unique_node
+     0.13%     0.03%  main             main                   [.] std::vector<segment, std::allocator<segment> >::_M_realloc_insert<segment&>
+     0.13%     0.13%  main             libc.so.6              [.] malloc
+     0.12%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eb74
+     0.11%     0.11%  main             main                   [.] std::_Hashtable<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true> >::_M_rehash
+     0.11%     0.00%  main             libmpi.so.12.1.1       [.] PMPI_Init
+     0.11%     0.00%  main             libmpi.so.12.1.1       [.] MPIR_Init_thread
+     0.11%     0.00%  main             libmpi.so.12.1.1       [.] MPID_Init
+     0.11%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3_Init
+     0.11%     0.11%  main             libmpi.so.12.1.1       [.] MPID_nem_barrier
+     0.10%     0.06%  main             main                   [.] UnpackStringRange
+     0.10%     0.10%  main             libc.so.6              [.] 0x000000000008e9b8
+     0.10%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e9b8
+     0.10%     0.10%  main             libmpi.so.12.1.1       [.] MPID_nem_network_poll@plt
+     0.10%     0.07%  main             main                   [.] segment::~segment
+     0.09%     0.09%  main             libstdc++.so.6.0.28    [.] std::_Hash_bytes
+     0.08%     0.08%  main             main                   [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char*>
+     0.08%     0.08%  main             main                   [.] operator delete@plt
+     0.07%     0.07%  main             libc.so.6              [.] memcmp
+     0.06%     0.06%  main             main                   [.] memcmp@plt
+     0.06%     0.06%  main             libc.so.6              [.] 0x000000000009c080
+     0.05%     0.00%  main             main                   [.] PriorityQueue::init
+     0.05%     0.05%  main             main                   [.] std::vector<PT, std::allocator<PT> >::_M_emplace_aux<PT&>
+     0.05%     0.00%  main             libmpi.so.12.1.1       [.] MPID_Send
+     0.05%     0.05%  main             main                   [.] model::FindLetter
+     0.05%     0.05%  main             main                   [.] PackStrings
+     0.05%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c080
+     0.04%     0.04%  main             main                   [.] memset@plt
+     0.04%     0.01%  main             libstdc++.so.6.0.28    [.] std::use_facet<std::ctype<char> >
+     0.04%     0.00%  main             libmpi.so.12.1.1       [.] MPID_nem_init
+     0.04%     0.04%  main             libc.so.6              [.] 0x000000000009dce8
+     0.04%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dce8
+     0.04%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3_EagerContigSend
+     0.04%     0.04%  main             main                   [.] std::_Hashtable<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int>, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, int> >, std::__detail::_Select1st, std::equal_to<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::hash<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::clear
+     0.04%     0.04%  main             main                   [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char*>
+     0.04%     0.04%  main             libc.so.6              [.] 0x000000000008eb20
+     0.04%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eb20
+     0.04%     0.04%  main             libstdc++.so.6.0.28    [.] std::istream::sentry::sentry
+     0.03%     0.03%  main             libc.so.6              [.] 0x000000000009c184
+     0.03%     0.00%  main             libmpi.so.12.1.1       [.] MPID_nem_handle_pkt
+     0.03%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3_PktHandler_EagerSend
+     0.03%     0.03%  main             main                   [.] model::FindDigit
+     0.03%     0.01%  main             libstdc++.so.6.0.28    [.] __dynamic_cast
+     0.03%     0.03%  main             main                   [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<char const*>
+     0.03%     0.03%  main             libc.so.6              [.] 0x000000000009c078
+     0.03%     0.03%  main             libc.so.6              [.] 0x000000000009c188
+     0.03%     0.03%  main             main                   [.] std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[]
+     0.02%     0.02%  main             libc.so.6              [.] isalpha
+     0.02%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c078
+     0.02%     0.02%  main             libstdc++.so.6.0.28    [.] operator delete
+     0.02%     0.02%  main             libstdc++.so.6.0.28    [.] __cxxabiv1::__vmi_class_type_info::__do_dyncast
+     0.02%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c184
+     0.02%     0.02%  main             libc.so.6              [.] 0x000000000009c098
+     0.02%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c098
+     0.02%     0.02%  main             libc.so.6              [.] 0x000000000008fa50
+     0.02%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fa50
+     0.02%     0.02%  main             libstdc++.so.6.0.28    [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append
+     0.02%     0.02%  main             main                   [.] std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::_M_realloc_insert<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&>
+     0.02%     0.02%  main             libc.so.6              [.] 0x000000000008eba0
+     0.02%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eba0
+     0.02%     0.01%  main             main                   [.] PriorityQueue::CalProb
+     0.02%     0.02%  main             libc.so.6              [.] 0x000000000009c044
+     0.02%     0.02%  main             libmpi.so.12.1.1       [.] 0x00000000001455d8
+     0.02%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e55d8
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008fce8
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fce8
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000009dc80
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dc80
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c044
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008e9b4
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e9b4
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008eac8
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eac8
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000009c09c
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c09c
+     0.01%     0.01%  main             libmpi.so.12.1.1       [.] MPIDI_CH3_iStartMsg
+     0.01%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3_EagerContigShortSend
+     0.01%     0.01%  main             libmpi.so.12.1.1       [.] 0x00000000001455bc
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008f990
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8f990
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000009dce0
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dce0
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008e9a4
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e9a4
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffff96e7c188
+     0.01%     0.01%  main             main                   [.] std::_Hash_bytes@plt
+     0.01%     0.01%  main             libc.so.6              [.] 0x00000000000911b8
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f911b8
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000009dce4
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dce4
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffff82a4c184
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000009dc84
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dc84
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000009c088
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c088
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000009c084
+     0.01%     0.01%  main             libstdc++.so.6.0.28    [.] operator delete
+     0.01%     0.00%  main             libmpi.so.12.1.1       [.] MPID_Recv
+     0.01%     0.01%  main             libstdc++.so.6.0.28    [.] std::__detail::_Prime_rehash_policy::_M_need_rehash
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffb9e7c188
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008f970
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8f970
+     0.01%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e55bc
+     0.01%     0.01%  main             libmpi.so.12.1.1       [.] 0x00000000001459bc
+     0.01%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e59bc
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008e9a8
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e9a8
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008e9b0
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e9b0
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000009c040
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c040
+     0.01%     0.01%  main             libc.so.6              [.] 0x00000000000911dc
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f911dc
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008fa1c
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fa1c
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffff82a4c188
+     0.01%     0.01%  main             libmpi.so.12.1.1       [.] 0x0000000000145580
+     0.01%     0.01%  main             main                   [.] memcpy@plt
+     0.01%     0.01%  main             libc.so.6              [.] 0x000000000008f9e4
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8f9e4
+     0.01%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c084
+     0.01%     0.01%  main             libmpi.so.12.1.1       [.] 0x0000000000145590
+     0.01%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e5590
+     0.01%     0.01%  main             libstdc++.so.6.0.28    [.] malloc@plt
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffff96e7c080
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fa10
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fa10
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000000000145868
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e5868
+     0.00%     0.00%  main             [unknown]              [k] 0xffffcb7c9d0f0734
+     0.00%     0.00%  main             [unknown]              [.] 0xffffcb7c9d0f2b68
+     0.00%     0.00%  main             [unknown]              [.] 0xffffcb7c9d0f014c
+     0.00%     0.00%  main             [unknown]              [.] 0xffffcb7c9d256190
+     0.00%     0.00%  main             [unknown]              [.] 0xffffcb7c9d1a7ba4
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eaf4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eaf4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x00000000001459d4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x00000000001459dc
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c178
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eb1c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eb1c
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fae8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fae8
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fcf8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fcf8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090cd8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90cd8
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c1e4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c1e4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82f955bc
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c0b4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c0b4
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009dc94
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dc94
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eb60
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eb60
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8ff74
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eb6c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eb6c
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e5580
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008faa8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8faa8
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x00000000001455cc
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009dd60
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dd60
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3_iStartMsgv
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000000000145874
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e5874
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] operator delete@plt
+     0.00%     0.00%  main             libc.so.6              [.] strcmp
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x00000000000ba1d0
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x0000ffffaa25a1d0
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPID_Request_release
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3_PktHandler_EagerShortSend
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fa04
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fa04
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009dd48
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dd48
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c194
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffff82a4c194
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x00000000001455e4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e55e4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffb9e7c080
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c1f8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c1f8
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008e980
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e980
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c170
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c170
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090dc8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90dc8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffb9e7c078
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090d20
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90d20
+     0.00%     0.00%  main             main                   [.] std::__insertion_sort<__gnu_cxx::__normal_iterator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, __gnu_cxx::__ops::_Iter_comp_iter<segment::order()::{lambda(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}> >
+     0.00%     0.00%  main             main                   [.] PT::NewPTs
+     0.00%     0.00%  main             main                   [.] model::FindSymbol
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009dd40
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffb9e7dd40
+     0.00%     0.00%  main             main                   [.] isalpha@plt
+     0.00%     0.00%  main             main                   [.] std::vector<PT, std::allocator<PT> >::_M_realloc_insert<PT&>
+     0.00%     0.00%  main             main                   [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::swap@plt
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fcf4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fcf4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090a10
+     0.00%     0.00%  main             main                   [.] std::vector<int, std::allocator<int> >::_M_realloc_insert<int>
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90a10
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009dd58
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffb9e7dd58
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e59d4
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c1d0
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c1d0
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008faa4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8faa4
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c180
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffff82a4c180
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fad4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fad4
+     0.00%     0.00%  main             [unknown]              [k] 0xffffcb7c9deebf80
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dd54
+     0.00%     0.00%  main             [unknown]              [.] 0xffffcb7c9deec868
+     0.00%     0.00%  main             libc.so.6              [.] 0x00000000000913dc
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f913dc
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c07c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c07c
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000000000145878
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e5878
+     0.00%     0.00%  main             libc.so.6              [.] 0x00000000000910a0
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f910a0
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008ff34
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8ff34
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c178
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c17c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c17c
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e59dc
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x00000000001455b0
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e55b0
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82f959dc
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009dd38
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffb9e7dd38
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82f959d4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffff96e7c044
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c0d4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c0d4
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fb64
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fb64
+     0.00%     0.00%  main             main                   [.] std::__detail::_Prime_rehash_policy::_M_need_rehash@plt
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x00000000001455c4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e55c4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffff82a4c178
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008f98c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8f98c
+     0.00%     0.00%  main             libc.so.6              [.] 0x00000000000908d8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f908d8
+     0.00%     0.00%  main             main                   [.] std::vector<int, std::allocator<int> >::_M_realloc_insert<unsigned long>
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090d3c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90d3c
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x00000000001455b4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e55b4
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c1fc
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c1fc
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eb74
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eb4c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eb4c
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eafc
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eafc
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82f95580
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090920
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90920
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c0bc
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c0bc
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffff82a4c084
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIU_Wtime
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008f974
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8f974
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009dd34
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9dd34
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090cc0
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90cc0
+     0.00%     0.00%  main             libc.so.6              [.] 0x00000000000911a8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f911a8
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c05c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c05c
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008e9a0
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e9a0
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] free@plt
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fbb4
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fbb4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82f955cc
+     0.00%     0.00%  main             main                   [.] operator new@plt
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_create
+     0.00%     0.00%  main             main                   [.] std::__unguarded_linear_insert<__gnu_cxx::__normal_iterator<PT*, std::vector<PT, std::allocator<PT> > >, __gnu_cxx::__ops::_Val_comp_iter<bool (*)(PT const&, PT const&)> >
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090d0c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90d0c
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3I_Shm_send_progress@plt
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffff96e7c184
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009c0ac
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9c0ac
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008e99c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8e99c
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa4e55cc
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090db8
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f90db8
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fa2c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fa2c
+     0.00%     0.00%  main             libc.so.6              [.] 0x00000000000912e0
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f912e0
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eb3c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eb3c
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::ostream::_M_insert<long>
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x000000000011e578
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x0000ffffaa2be578
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x00000000000ba21c
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x0000ffffaa25a21c
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::locale::locale@plt
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::locale::~locale
+     0.00%     0.00%  main             main                   [.] std::vector<PT, std::allocator<PT> >::~vector
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008eb30
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8eb30
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f5bf0
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] __libc_start_main
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x0000ffffb1b8b000
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f4ec0
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc6132dc
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x00000000000ba220
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x0000ffffaa25a220
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x000000000009d954
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x0000ffffb1bfd954
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] PMPI_Allreduce
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIR_Allreduce_impl
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIR_Allreduce_intra
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_RMA_init
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIR_Reduce_impl
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIR_Reduce_intra
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] __libc_calloc
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f6764
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] malloc
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x00000000000900ec
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f6814
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] cfree
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x0000ffffb1bf00ec
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f67e4
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5fdf14
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf976ff0
+     0.00%     0.00%  mpiexec          libc.so.6              [.] __libc_start_main
+     0.00%     0.00%  mpiexec          libc.so.6              [.] 0x0000ffffaf7ab000
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf976254
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf97df44
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_Populate_vc_node_ids
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000000000007370
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f7370
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::_M_insert_int<long>
+     0.00%     0.00%  mpiexec          libc.so.6              [.] __poll
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf99eb68
+     0.00%     0.00%  main             libc.so.6              [.] _IO_fwrite
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf99ebac
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] PMI_KVS_Get_my_name
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] PMI_Init
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIU_Strncpy
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_PG_InitConnKVS
+     0.00%     0.00%  main             libc.so.6              [.] llseek
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_CH3I_Seg_commit
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x000000000000ba88
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffff97567dd4
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffff97563e68
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffff9756278c
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffff97565e6c
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffff9755b240
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffff97556a88
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf996628
+     0.00%     0.00%  mpiexec          [unknown]              [k] 0xffffcb7c9d110424
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf9808f0
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf9a071c
+     0.00%     0.00%  mpiexec          libc.so.6              [.] write
+     0.00%     0.00%  mpiexec          [unknown]              [.] 0xffffcb7c9d0f2560
+     0.00%     0.00%  mpiexec          [unknown]              [.] 0xffffcb7c9deec8b8
+     0.00%     0.00%  mpiexec          [unknown]              [.] 0xffffcb7c9deebf40
+     0.00%     0.00%  mpiexec          [unknown]              [.] 0xffffcb7c9d110538
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] __poll
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc613298
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] write
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f5e30
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc613200
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x000000000001051c
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x000000000002eb70
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf98051c
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf99eb70
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f95d8
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] PMIU_readline
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::ostream::_M_insert<double>
+     0.00%     0.00%  main             libc.so.6              [.] read
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] PMIU_parse_keyvals
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000090dc0
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82fc3ff4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82fc3404
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffff82a40dc0
+     0.00%     0.00%  main             libc.so.6              [.] strtoimax
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x000000000002ebe8
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf99ebe8
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc606acc
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc60673c
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] setsid
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::__ostream_insert<char, std::char_traits<char> >
+     0.00%     0.00%  hydra_pmi_proxy  [unknown]              [k] 0xffffcb7c9d110424
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] getenv
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000009e15c
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000000000079114
+     0.00%     0.00%  mpiexec          libc.so.6              [.] malloc
+     0.00%     0.00%  hydra_pmi_proxy  [unknown]              [.] 0xffffcb7c9d0f2560
+     0.00%     0.00%  hydra_pmi_proxy  [unknown]              [.] 0xffffcb7c9deec8b8
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc606598
+     0.00%     0.00%  hydra_pmi_proxy  [unknown]              [.] 0xffffcb7c9deebf40
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc616744
+     0.00%     0.00%  hydra_pmi_proxy  [unknown]              [.] 0xffffcb7c9d110538
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::_M_insert_float<double>
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] 0x0000ffffaa2919e8
+     0.00%     0.00%  main             libc.so.6              [.] vsnprintf
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f77284
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f65190
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f79114
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f9e15c
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82fc3434
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffba3f3f10
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] PMIU_getval
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000000000004b60
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f73bc
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f4b60
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::swap
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa513404
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa513ff4
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000000000173404
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffff82fc3f04
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffba3f3f04
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba56bdd4
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba567e68
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba56678c
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba569e6c
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba55f240
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba55ab14
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x000000000000aec0
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba55a338
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba559ec0
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] 0x0000ffffaa513f04
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc6065e8
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc609db8
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] __snprintf
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x0000000000064f74
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x0000ffffb1bd7284
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x0000ffffb1bc4f74
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf97ea5c
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x00000000000056e0
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf993be8
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf9756e0
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf976230
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf97d8a4
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf99929c
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf9a472c
+     0.00%     0.00%  main             libc.so.6              [.] 0x000000000008fad0
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f8fad0
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x000000000003137c
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf9a137c
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000000000011198
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffaa67e0b4
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffaa67c198
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x000000000000b300
+     0.00%     0.00%  main             ld-linux-aarch64.so.1  [.] 0x0000ffffba55a300
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x0000000000064f40
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] 0x0000ffffb1bc4f40
+     0.00%     0.00%  mpiexec          libc.so.6              [.] _Fork
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf9a12c0
+     0.00%     0.00%  main             libc.so.6              [.] _IO_file_write
+     0.00%     0.00%  main             libc.so.6              [.] 0x0000ffffa9f7917c
+     0.00%     0.00%  main             libc.so.6              [.] write
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::ostream::put
+     0.00%     0.00%  main             libc.so.6              [.] _IO_file_overflow
+     0.00%     0.00%  main             libc.so.6              [.] _IO_do_write
+     0.00%     0.00%  main             libmpi.so.12.1.1       [.] MPIDI_PG_SetConnInfo
+     0.00%     0.00%  mpiexec          libc.so.6              [.] setsid
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000000000026628
+     0.00%     0.00%  mpiexec          mpiexec                [.] 0x0000aaaacf993c3c
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x00000000000049c0
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc5f49c0
+     0.00%     0.00%  hydra_pmi_proxy  libc.so.6              [.] _Fork
+     0.00%     0.00%  hydra_pmi_proxy  hydra_pmi_proxy        [.] 0x0000aaaacc606980
+     0.00%     0.00%  main             libc.so.6              [.] _IO_file_xsputn
+     0.00%     0.00%  mpiexec          ld-linux-aarch64.so.1  [.] 0x000000000001cdc0
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::ostream::_M_insert<unsigned long>
+     0.00%     0.00%  main             libstdc++.so.6.0.28    [.] std::num_put<char, std::ostreambuf_iterator<char, std::char_traits<char> > >::_M_insert_int<unsigned long>
+     0.00%     0.00%  mpiexec          ld-linux-aarch64.so.1  [.] 0x0000ffffaf9c5dc0
+
+
+#
+# (Tip: Treat branches as callchains: perf report --branch-history)
+#

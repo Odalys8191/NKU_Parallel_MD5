@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\caption{基础模式 perf stat 结果（5 次中位数）}
+\label{tab:basic-perf}
+\scriptsize
+\begin{tabular}{rrrrrrr}
+\toprule
+进程数 & elapsed/s & CPU 利用 & cycles/B & instructions/B & IPC & miss rate \\
+\midrule
+1 & 49.847 & 0.74 & 95.1 & 44.9 & 0.47 & 6.482\% \\
+2 & 54.301 & 1.26 & 202.2 & 222.9 & 1.10 & 0.956\% \\
+4 & 36.470 & 3.99 & 367.1 & 450.4 & 1.22 & 0.463\% \\
+8 & 74.909 & 4.33 & 795.6 & 1037.2 & 1.30 & 0.195\% \\
+\bottomrule
+\end{tabular}
+\end{table}

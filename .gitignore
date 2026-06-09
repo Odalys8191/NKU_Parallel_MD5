@@ -1,0 +1,23 @@
+.DS_Store
+*.swp
+
+# Local build outputs
+/main
+/guess_mpi
+/guess_mpi_pt
+/correctness
+/correctness_check
+
+# LaTeX intermediate files; keep the report PDF.
+template/*.aux
+template/*.bbl
+template/*.blg
+template/*.fdb_latexmk
+template/*.fls
+template/*.log
+template/*.out
+template/*.toc
+template/*.xdv
+
+# Large perf record binaries; parsed reports and stat logs are retained.
+logs/**/*.data

@@ -1,4 +1,5 @@
 #include "PCFG.h"
+#include <algorithm>
 using namespace std;
 
 void PriorityQueue::CalProb(PT &pt)
@@ -87,6 +88,25 @@ void PriorityQueue::init()
         priority.emplace_back(pt);
     }
     // cout << "priority size:" << priority.size() << endl;
+}
+
+vector<PT> PriorityQueue::ExtractTopPTs(size_t count)
+{
+    count = min(count, priority.size());
+    vector<PT> result(priority.begin(), priority.begin() + count);
+    priority.erase(priority.begin(), priority.begin() + count);
+    return result;
+}
+
+void PriorityQueue::InsertPT(PT pt)
+{
+    CalProb(pt);
+    auto iter = priority.begin();
+    while (iter != priority.end() && iter->prob >= pt.prob)
+    {
+        ++iter;
+    }
+    priority.insert(iter, pt);
 }
 
 void PriorityQueue::PopNext()

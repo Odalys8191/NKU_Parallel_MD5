@@ -1,0 +1,22 @@
+# started on Tue Jun  9 16:43:33 2026
+
+
+ Performance counter stats for 'mpiexec -n 4 ./guess_mpi_pt --mode pt-parallel --train /guessdata/Rockyou-singleLined-full.txt --limit 10000000 --batch-size 4096 --pt-batch-size 8 --progress-step 0':
+
+        158,427.68 msec task-clock:u              #    3.506 CPUs utilized          
+   397,948,096,292      cycles:u                  #    2.512 GHz                    
+   490,511,862,024      instructions:u            #    1.23  insn per cycle         
+   227,503,966,017      cache-references:u        # 1436.011 M/sec                  
+       967,982,984      cache-misses:u            #    0.425 % of all cache refs    
+   <not supported>      branches:u                                                  
+       723,600,333      branch-misses:u                                             
+                 0      context-switches:u        #    0.000 K/sec                  
+                 0      cpu-migrations:u          #    0.000 K/sec                  
+           160,530      page-faults:u             #    0.001 M/sec                  
+
+      45.184196822 seconds time elapsed
+
+     155.516773000 seconds user
+       3.584530000 seconds sys
+
+

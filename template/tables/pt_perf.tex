@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\caption{PT 模式代表配置的 perf stat 结果（5 次中位数）}
+\label{tab:pt-perf}
+\scriptsize
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $K$ & elapsed/s & CPU 利用 & cycles/B & instructions/B & IPC & miss rate \\
+\midrule
+2 & 8 & 38.597 & 2.00 & 195.5 & 207.0 & 1.06 & 1.048\% \\
+4 & 16 & 36.435 & 3.99 & 361.3 & 443.9 & 1.22 & 0.459\% \\
+8 & 32 & 38.729 & 7.49 & 731.0 & 939.1 & 1.28 & 0.217\% \\
+\bottomrule
+\end{tabular}
+\end{table}

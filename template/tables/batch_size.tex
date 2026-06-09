@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\caption{4 进程基础模式的 batch size 单次对比}
+\label{tab:batch-size}
+\small
+\begin{tabular}{rrrr}
+\toprule
+batch size & 总时间/s & 训练后时间/s & Hash/s \\
+\midrule
+1024 & 48.074 & 5.591 & 0.277 \\
+4096 & 37.582 & 4.748 & 0.244 \\
+16384 & 50.364 & 12.908 & 0.399 \\
+\bottomrule
+\end{tabular}
+\end{table}

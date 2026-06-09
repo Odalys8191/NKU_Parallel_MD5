@@ -1,0 +1,2 @@
+[train_timing] passwords=3009999 mode=serial threads=1 read_seconds=0.795816 parse_stat_seconds=30.520187 merge_seconds=0.000000
+[train_timing] sort_prob_order_seconds=17.097031
